@@ -75,7 +75,7 @@ Create a new private repo (for example `clienttales-website`) and push this fold
 - `app.clienttales.com` → A record `137.184.77.155` (the app Droplet)
 
 ### 5. After launch
-- Submit `https://clienttales.com/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools.
+- Submit `https://clienttales.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Test Home and Pricing in Google's Rich Results Test (FAQ + pricing schema).
 
 ## Writing a blog post

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://clienttales.com/sitemap-index.xml
+Sitemap: https://clienttales.com/sitemap.xml
