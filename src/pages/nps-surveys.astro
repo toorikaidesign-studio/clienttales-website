@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [
+  { q: 'What is an NPS survey?', a: 'Net Promoter Score asks one question: "How likely are you to recommend us, from 0 to 10?" Scores of 9–10 are promoters, 7–8 are passives and 0–6 are detractors.' },
+  { q: 'How does NPS help me collect testimonials?', a: 'Promoters are automatically invited to share a story, so you ask the clients most likely to say yes. Lower scores come to you privately.' },
+  { q: 'Is low-score feedback ever published?', a: 'No. Feedback from passives and detractors is private and only visible to your team.' },
+  { q: 'Which plans include NPS surveys?', a: 'Every plan includes at least one survey. Growth and Agency include unlimited surveys.' },
+];
+---
+<Layout
+  title="NPS Survey Software for Testimonials | ClientTales"
+  description="Send NPS surveys, invite promoters to share a testimonial automatically, and route lower scores to your team privately. Free plan includes one survey."
+  active="product"
+  breadcrumbs={[{ name: 'Features', path: '/features/' }, { name: 'NPS surveys', path: '/nps-surveys/' }]}
+  faqs={faqs}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">NPS survey software</span>
+    <h1>Ask the <em>right clients</em> for testimonials</h1>
+    <p class="sub">Send a one-question NPS survey. Clients who score you 9 or 10 are invited to share their story. Everyone else's feedback comes to you privately, so you can fix things first.</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup" class="btn btn-purple">Send your first survey</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="grid3">
+      <div class="c mint"><span class="em">😍</span><h3>Promoters (9–10)</h3><p>Thanked and invited to share a story by text, video or voice note.</p></div>
+      <div class="c sky"><span class="em">🙂</span><h3>Passives (7–8)</h3><p>Asked what would make it a 10. Feedback stays private.</p></div>
+      <div class="c peach"><span class="em">😕</span><h3>Detractors (0–6)</h3><p>Sent straight to your team, privately, so you can follow up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="frow">
+      <div class="ftext">
+        <span class="kicker">Why it works</span>
+        <h2>More stories, <em>fewer awkward asks</em></h2>
+        <ul>
+          <li>Only happy clients are asked for a public testimonial</li>
+          <li>Problems surface early, before they become bad reviews</li>
+          <li>Track your NPS over time, for each service or client</li>
+          <li>Send by WhatsApp or email, with a link or QR code</li>
+        </ul>
+      </div>
+      <div class="fvis lav">
+        <div class="mock"><h5>How likely are you to recommend Brightlane?</h5><div class="pill-row"><span>0</span><span>…</span><span>7</span><span>8</span><span class="on">9</span><span>10</span></div></div>
+        <div class="mock"><p><b style="color:#15803D">Score 9 →</b> "Thank you! Would you share a short story about working with us?"</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div><span class="kicker">FAQ</span><h2 style="margin:14px 0 16px">NPS questions</h2></div>
+    <div>{faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+</Layout>

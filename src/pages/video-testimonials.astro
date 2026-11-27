@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [
+  { q: 'Do clients need to download an app to record a video testimonial?', a: 'No. They open your link on their phone or computer and record in the browser.' },
+  { q: 'How long should a video testimonial be?', a: '30 to 90 seconds works best. Long enough for a before and after, short enough that people watch to the end.' },
+  { q: 'What if a client doesn\'t want to be on camera?', a: 'They can send a voice note or write their answers instead. All three appear in the same inbox.' },
+  { q: 'Which plans include video?', a: 'Starter includes 10 video stories. Growth and Agency include unlimited video and voice notes.' },
+];
+---
+<Layout
+  title="Video Testimonial Software for Any Phone | ClientTales"
+  description="Collect video testimonials and voice notes from clients on any phone, with no app or login. Guided prompts, client approval and widgets for your website."
+  active="product"
+  breadcrumbs={[{ name: 'Features', path: '/features/' }, { name: 'Video testimonials', path: '/video-testimonials/' }]}
+  faqs={faqs}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Video testimonial software</span>
+    <h1>Video testimonials, <em>recorded on any phone</em></h1>
+    <p class="sub">A real client speaking about their results is the most convincing proof you can have. ClientTales makes recording one as easy as sending a WhatsApp voice message.</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup" class="btn btn-purple">Collect a video testimonial</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="nsteps">
+      <div><h3>Send a link</h3><p>On WhatsApp, email or as a QR code.</p></div>
+      <div><h3>Show the prompts</h3><p>Short questions appear on screen while they record.</p></div>
+      <div><h3>Record and retake</h3><p>Clients can re-record until they're happy. No app needed.</p></div>
+      <div><h3>Approve and share</h3><p>Video lands in your inbox, ready for widgets and your Wall of Love.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap rows-alt">
+    <div class="frow">
+      <div class="ftext">
+        <span class="kicker">For clients</span>
+        <h2>So easy, clients <em>actually do it</em></h2>
+        <ul>
+          <li>Works in the phone's browser, with no download or account</li>
+          <li>Prompts on screen, so nobody freezes on camera</li>
+          <li>Voice note option for camera-shy clients</li>
+          <li>Retake as many times as they like</li>
+        </ul>
+      </div>
+      <div class="fvis dark" style="display:grid;place-items:center;min-height:340px">
+        <div style="width:220px;height:300px;border-radius:28px;background:linear-gradient(140deg,#8B5CF6,#2E1065);display:grid;place-items:center;position:relative;border:6px solid #141033">
+          <span style="width:64px;height:64px;border-radius:50%;background:#fff;color:var(--purple);display:grid;place-items:center;font-size:24px;padding-left:5px">▶</span>
+          <span style="position:absolute;bottom:14px;left:14px;right:14px;background:rgba(255,255,255,.15);border-radius:12px;padding:8px 10px;font-size:12px;color:#fff">Prompt: What changed after we worked together?</span>
+        </div>
+      </div>
+    </div>
+    <div class="frow flip">
+      <div class="ftext">
+        <span class="kicker">For you</span>
+        <h2>Ready to publish, <em>everywhere</em></h2>
+        <ul>
+          <li>Fast streaming playback on every device</li>
+          <li>Show videos in carousels, grids and your Wall of Love</li>
+          <li>Track plays and clicks for each video</li>
+          <li>Clients approve before anything goes live</li>
+        </ul>
+        <a href="/widgets/" class="btn btn-line" style="margin-top:24px">See the widgets →</a>
+      </div>
+      <div class="fvis peach">
+        <div class="mock"><h5>Tips we send your clients</h5><p>Find a quiet spot · face a window for light · hold the phone at eye level · speak as if to a friend.</p></div>
+        <div class="mock"><h5>Best length</h5><p>30 to 90 seconds: one problem, one change, one result.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div><span class="kicker">FAQ</span><h2 style="margin:14px 0 16px">Video testimonial questions</h2></div>
+    <div>{faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+</Layout>

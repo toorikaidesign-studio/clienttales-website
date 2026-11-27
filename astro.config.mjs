@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !/\/(admin|privacy|terms|refunds)\//.test(page),
+      filter: (page) => !/\/(admin|privacy|terms|refunds)\/|\.(txt|xml)$/.test(page),
       lastmod: new Date(),        // date of each build
       changefreq: 'weekly',
     }),

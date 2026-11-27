@@ -18,14 +18,21 @@ src/
     features.astro          → /features/
     widgets.astro, case-studies.astro, agencies.astro, use-cases.astro,
     pricing.astro, compare.astro, about.astro, contact.astro,
-    testimonial-questions.astro, privacy/terms/refunds (placeholders), 404.astro
+    testimonial-questions.astro, integrations, video-testimonials, nps-surveys, changelog, 404
+    tools/testimonial-writer.astro → free browser tool
+    testimonial-software-for-[industry].astro → 8 industry pages (content in src/data/industries.ts)
+    [competitor]-alternative.astro → 4 comparison pages (content in src/data/alternatives.ts)
+    privacy.md, terms.md, refunds.md → legal DRAFTS (noindex until `draft: false`)
+    llms.txt.ts, llms-full.txt.ts → AI-friendly summaries (facts in src/data/site.ts)
+    sitemap.xml.ts           → /sitemap.xml (points to the generated sitemap-0.xml)
     blog/index.astro        → /blog/  (lists posts automatically)
     blog/[slug].astro       → /blog/<post>/  (post template)
   content/blog/*.md         ← blog posts (edited by TinaCMS)
   content.config.ts         ← blog post fields
   styles/global.css         ← all site styles
 public/
-  assets/                   ← logo, social image (og-image.png), site.js
+  assets/                   ← logo (PNG + WebP), square logo for schema, site.js
+  og/                       ← one 1200×630 social image per page (default.jpg as fallback)
   robots.txt, favicon.png
 tina/config.ts              ← TinaCMS editor setup (fields match content.config.ts)
 scripts/build.mjs           ← production build (skips /admin safely if Tina keys are missing)
@@ -78,6 +85,14 @@ Create a new private repo (for example `clienttales-website`) and push this fold
 - Submit `https://clienttales.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Test Home and Pricing in Google's Rich Results Test (FAQ + pricing schema).
 
+## Analytics
+
+Google Tag Manager (GTM-PP72Q4CT) is on every page, set in `src/layouts/Layout.astro`. Add Google Analytics and other tags inside GTM, not in the code.
+
+## Social images
+
+Each page uses `public/og/<page>.jpg`. Pages without one use `public/og/default.jpg`. After adding pages, run `npx astro build && python3 scripts/make-og-images.py` (needs Python with Pillow and Chrome), then commit `public/og/`.
+
 ## Writing a blog post
 
 1. Go to `https://clienttales.com/admin/` and sign in.
@@ -93,6 +108,6 @@ Posts automatically get a clean URL, a reading time, Article schema, social tags
 | Contact form | `src/pages/contact.astro`: send it to a form service or the app's API (currently shows a confirmation only) |
 | Newsletter form | `src/pages/blog/index.astro`: connect to Resend or Brevo |
 | WhatsApp number | `src/pages/contact.astro`: replace `910000000000` |
-| Legal pages | `src/pages/privacy.astro`, `terms.astro`, `refunds.astro`: add reviewed legal text, then remove `noindex` and the sitemap filter in `astro.config.mjs` |
+| Legal pages | `src/pages/privacy.md`, `terms.md`, `refunds.md` are drafts: fill in the [bracketed] details, have a lawyer review, then set `draft: false` and remove them from the sitemap filter in `astro.config.mjs` |
 | Example testimonials | Home, Features, Widgets, Agencies, Case studies: replace with real, approved client stories |
 | Logo | `public/assets/logo.png`: replace with the final SVG when ready |

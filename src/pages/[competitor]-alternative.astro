@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { alternatives, checked, type Alternative } from '../data/alternatives';
+
+export function getStaticPaths() {
+  return alternatives.map((alt) => ({ params: { competitor: alt.slug }, props: { alt } }));
+}
+
+const { alt } = Astro.props as { alt: Alternative };
+const others = alternatives.filter((a) => a.slug !== alt.slug);
+---
+<Layout
+  title={alt.title}
+  description={alt.description}
+  active="resources"
+  breadcrumbs={[{ name: 'Compare', path: '/compare/' }, { name: `${alt.name} alternative`, path: `/${alt.slug}-alternative/` }]}
+  faqs={alt.faqs}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="crumb"><a href="/compare/">Compare</a> / {alt.name} alternative</span>
+    <p class="kicker" style="margin-top:14px">ClientTales vs {alt.name}</p>
+    <h1>Looking for a {alt.name} alternative? <em>Here's an honest look.</em></h1>
+    <p class="sub">{alt.intro}</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup" class="btn btn-purple">Try ClientTales free</a><a href="#compare" class="btn btn-line">See the comparison ↓</a></div>
+  </div>
+</section>
+
+<section class="section" id="compare" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">At a glance</span><h2>ClientTales vs <em>{alt.name}</em></h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th class="us">ClientTales</th><th>{alt.name}</th></tr></thead>
+        <tbody>
+          <tr><td>Built mainly for</td><td class="us">Agencies, consultants &amp; service businesses</td><td>{alt.focus}</td></tr>
+          <tr><td>Free plan</td><td class="us">10 stories, 1 widget</td><td>{alt.free}</td></tr>
+          <tr><td>Paid plans from</td><td class="us">₹799/month (about $9)</td><td>{alt.paidFrom}</td></tr>
+          <tr><td>INR billing with GST invoice</td><td class="us"><span class="y">✓</span></td><td style="color:var(--muted)">Check with {alt.name}</td></tr>
+          <tr><td>Ready-written WhatsApp requests</td><td class="us"><span class="y">✓</span></td><td style="color:var(--muted)">{alt.slug === 'wiserreview' ? 'Yes' : 'Check with ' + alt.name}</td></tr>
+          <tr><td>Guided before → change → result stories</td><td class="us"><span class="y">✓</span></td><td style="color:var(--muted)">Check with {alt.name}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note">{alt.name} details from <a href={alt.source.url} rel="nofollow noopener" target="_blank" style="color:var(--purple)">{alt.source.label}</a>, checked {checked}. Prices and features change, so please confirm on their website.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Why teams choose ClientTales</span><h2>Where ClientTales <em>stands out</em></h2></div>
+    <div class="grid2">
+      {alt.whySwitch.map((w, i) => <div class={`c ${['lav', 'peach', 'mint', 'sky'][i % 4]}`}><h3>{w.t}</h3><p>{w.p}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="grid2" style="align-items:start">
+      <div class="c" style="padding:34px"><span class="kicker">Fair play</span><h2 style="font-size:30px;margin:10px 0 14px">{alt.name} may suit you better if…</h2>
+        <ul style="list-style:none;display:grid;gap:10px">{alt.betterFit.map((b) => <li style="display:flex;gap:10px"><span style="color:var(--purple);font-weight:800">→</span>{b}</li>)}</ul>
+      </div>
+      <div class="c lav" style="padding:34px"><span class="kicker">Switching</span><h2 style="font-size:30px;margin:10px 0 14px">Move in an afternoon</h2>
+        <ol style="padding-left:20px;display:grid;gap:10px"><li>Export your testimonials from {alt.name}.</li><li>Import them into ClientTales, or send us the file.</li><li>Swap your old embed code for a ClientTales widget.</li></ol>
+        <a href="/contact/" class="btn btn-dark" style="margin-top:20px">Get free migration help</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div><span class="kicker">FAQ</span><h2 style="margin:14px 0 16px">ClientTales vs {alt.name}</h2></div>
+    <div>{alt.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap" style="text-align:center">
+    <h2 style="font-size:28px;margin-bottom:22px">Other comparisons</h2>
+    <div class="pill-row" style="justify-content:center;gap:10px">
+      {others.map((o) => <a href={`/${o.slug}-alternative/`} class="btn btn-line" style="padding:9px 16px;font-size:14px">{o.name} alternative</a>)}
+      <a href="/compare/" class="btn btn-line" style="padding:9px 16px;font-size:14px">All tools compared</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap"><div class="band">
+    <div><h2>See if ClientTales <em>fits you</em></h2><p>Start free with 10 stories. No card needed.</p></div>
+    <div style="text-align:right"><a href="https://app.clienttales.com/signup" class="btn">Start free →</a></div>
+  </div></div>
+</section>
+</Layout>

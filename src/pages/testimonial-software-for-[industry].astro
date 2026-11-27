@@ -1,0 +1,114 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { industries, type Industry } from '../data/industries';
+
+export function getStaticPaths() {
+  return industries.map((ind) => ({ params: { industry: ind.slug }, props: { ind } }));
+}
+
+const { ind } = Astro.props as { ind: Industry };
+const others = industries.filter((i) => i.slug !== ind.slug);
+const tints = ['peach', 'lav', 'mint', 'sky'];
+---
+<Layout
+  title={ind.title}
+  description={ind.description}
+  active="usecases"
+  breadcrumbs={[{ name: 'Use cases', path: '/use-cases/' }, { name: ind.name, path: `/testimonial-software-for-${ind.slug}/` }]}
+  faqs={ind.faqs}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="crumb"><a href="/use-cases/">Who it's for</a> / {ind.name}</span>
+    <p class="kicker" style="margin-top:14px">{ind.kicker}</p>
+    <h1 set:html={ind.h1} />
+    <p class="sub">{ind.sub}</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup" class="btn btn-purple">Start free, no card needed</a><a href="/pricing/" class="btn btn-line">See pricing</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">The problem</span><h2>Why {ind.name.toLowerCase()} struggle to <em>get good testimonials</em></h2></div>
+    <div class="grid3">
+      {ind.pains.map((p, i) => <div class={`c ${tints[i % 4]}`}><h3>{p.t}</h3><p>{p.p}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="frow">
+      <div class="ftext">
+        <span class="kicker">How {ind.name.toLowerCase()} use ClientTales</span>
+        <h2>Collect, approve and show stories <em>in one place</em></h2>
+        <ul>
+          {ind.uses.map((u) => <li><span><b style="color:var(--ink)">{u.t}.</b> {u.p}</span></li>)}
+        </ul>
+      </div>
+      <div class="fvis">
+        <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">{ind.example.label}</p>
+        <h3 style="font-size:24px;margin:8px 0 16px">{ind.example.headline}</h3>
+        <div class="rows">
+          <div><b>Before</b><span>{ind.example.before}</span></div>
+          <div><b>Changed</b><span>{ind.example.changed}</span></div>
+          <div><b>Result</b><span>{ind.example.result}</span></div>
+        </div>
+        <div class="pull">"{ind.example.quote}"</div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:14px">Example story for illustration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Ready-made questions</span><h2>Testimonial questions for <em>{ind.name.toLowerCase()}</em></h2><p class="sub">These come built in. Edit them or write your own. See all 18 in our <a href="/testimonial-questions/" style="color:var(--purple);font-weight:700">testimonial question bank</a>.</p></div>
+    <div class="qbank" style="max-width:820px;margin:0 auto">
+      {ind.questions.map((q, i) => <div class="qcard"><span class="qn">{i + 1}</span><div style="flex:1"><p>{q}</p></div><button class="copy-btn">Copy</button></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Everything included</span><h2>Built for businesses that <em>win on trust</em></h2></div>
+    <div class="grid3">
+      <a href="/features/#collect" class="c"><span class="em">💬</span><h3>WhatsApp, email &amp; QR</h3><p>Ask where clients actually reply, with automatic reminders.</p><span class="more">Collecting →</span></a>
+      <a href="/video-testimonials/" class="c"><span class="em">🎥</span><h3>Video &amp; voice</h3><p>Clients record on their phone. No app, no login.</p><span class="more">Video testimonials →</span></a>
+      <a href="/widgets/" class="c"><span class="em">🧩</span><h3>Widgets &amp; Wall of Love</h3><p>8 styles, embedded with one line of code.</p><span class="more">Widgets →</span></a>
+      <a href="/case-studies/" class="c"><span class="em">📄</span><h3>Case study generator</h3><p>Turn answers into a before → change → result story.</p><span class="more">Case studies →</span></a>
+      <a href="/nps-surveys/" class="c"><span class="em">📊</span><h3>NPS surveys</h3><p>Ask your happiest clients first, privately route the rest.</p><span class="more">NPS surveys →</span></a>
+      <a href="/integrations/" class="c"><span class="em">🔌</span><h3>Works with your site</h3><p>WordPress, Wix, Webflow, Shopify and more.</p><span class="more">Integrations →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div><span class="kicker">FAQ</span><h2 style="margin:14px 0 16px">Questions from {ind.name.toLowerCase()}</h2><p class="sub">Anything else? <a href="/contact/" style="color:var(--purple);font-weight:700">Talk to us</a>.</p></div>
+    <div>
+      {ind.faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <h2 style="font-size:28px;text-align:center;margin-bottom:24px">ClientTales for other industries</h2>
+    <div class="pill-row" style="justify-content:center;gap:10px">
+      {others.map((o) => <a href={`/testimonial-software-for-${o.slug}/`} class="btn btn-line" style="padding:9px 16px;font-size:14px">{o.emoji} {o.name}</a>)}
+      <a href="/agencies/" class="btn btn-line" style="padding:9px 16px;font-size:14px">🏢 Agencies</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Collect your first story <em>today</em></h2><p>Free plan includes 10 stories, one widget and a hosted Wall of Love.</p></div>
+      <div style="text-align:right"><a href="https://app.clienttales.com/signup" class="btn">Start free →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

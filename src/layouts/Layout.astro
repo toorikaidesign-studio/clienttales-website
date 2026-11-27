@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import fs from 'node:fs';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -15,15 +16,20 @@ interface Props {
   article?: { headline: string; datePublished: string; dateModified?: string; author: string; image?: string };
   ogImage?: string;
   noindex?: boolean;
+  extraSchema?: any[];     // extra JSON-LD nodes for this page
 }
 
-const { title, description, active = '', breadcrumbs = [], faqs = [], showApp = false, article, ogImage = '/assets/og-image.png', noindex = false } = Astro.props;
+const { title, description, active = '', breadcrumbs = [], faqs = [], showApp = false, article, ogImage, noindex = false, extraSchema = [] } = Astro.props;
+const GTM_ID = 'GTM-PP72Q4CT';
+// Per-page social image: public/og/<page>.jpg if it exists (made by scripts/og-images.mjs), else the default.
+const pageKey = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '--') || 'home';
+const autoOg = fs.existsSync(`public/og/${pageKey}.jpg`) ? `/og/${pageKey}.jpg` : '/og/default.jpg';
 const site = Astro.site!.toString().replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
-const image = new URL(ogImage, Astro.site).toString();
+const image = new URL(ogImage || autoOg, Astro.site).toString();
 
 const graph: any[] = [
-  { '@type': 'Organization', '@id': `${site}/#org`, name: 'ClientTales', url: `${site}/`, logo: `${site}/assets/logo.png`, email: 'hello@clienttales.com', areaServed: 'IN' },
+  { '@type': 'Organization', '@id': `${site}/#org`, name: 'ClientTales', url: `${site}/`, logo: `${site}/assets/logo-square.png`, email: 'hello@clienttales.com', areaServed: 'IN' },
   { '@type': 'WebSite', '@id': `${site}/#website`, name: 'ClientTales', url: `${site}/`, publisher: { '@id': `${site}/#org` } },
 ];
 if (showApp) {
@@ -46,12 +52,21 @@ if (article) {
     author: { '@type': 'Person', name: article.author }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: canonical, image: article.image ? new URL(article.image, Astro.site).toString() : image,
   });
 }
+graph.push(...extraSchema);
 const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Google Tag Manager -->
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PP72Q4CT');
+  </script>
+  <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
@@ -66,20 +81,26 @@ const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <meta property="og:image" content={image}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={title}>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={image}>
+  <meta name="twitter:image:alt" content={title}>
   <meta name="theme-color" content="#6D28D9">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="sitemap" href="/sitemap.xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" title="LLM-friendly summary" href="/llms.txt">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json" set:html={schema} />
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
   <Header active={active} />
   <main>
     <slot />

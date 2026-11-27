@@ -1,0 +1,22 @@
+---
+// Layout for Markdown legal pages (src/pages/privacy.md etc.).
+// While `draft: true`, pages are hidden from search (noindex) and show a draft notice.
+import Layout from './Layout.astro';
+const { frontmatter } = Astro.props;
+const draft = frontmatter.draft !== false;
+---
+<Layout title={frontmatter.title} description={frontmatter.description} noindex={draft} breadcrumbs={[{ name: frontmatter.heading, path: Astro.url.pathname }]}>
+  <section class="page-hero" style="padding-bottom:20px">
+    <div class="wrap">
+      <span class="kicker">Legal</span>
+      <h1>{frontmatter.heading}</h1>
+      <p class="fine">Last updated: {frontmatter.updated}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:10px">
+    <div class="wrap" style="max-width:820px">
+      {draft && <div class="placeholder-note">Draft for legal review. Items in [square brackets] need to be filled in, and a lawyer should review this page before it's final.</div>}
+      <div class="prose"><slot /></div>
+    </div>
+  </section>
+</Layout>

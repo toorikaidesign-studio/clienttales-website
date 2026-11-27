@@ -1,5 +1,26 @@
+# ClientTales — clienttales.com
 User-agent: *
 Allow: /
 Disallow: /admin/
+
+# AI assistants and AI search are welcome. A summary for them is at /llms.txt
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://clienttales.com/sitemap.xml

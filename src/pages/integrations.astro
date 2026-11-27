@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const live = [
+  { g: 'Show stories on your website', items: [
+    ['WordPress', 'Paste the embed code into a Custom HTML block.'],
+    ['Webflow', 'Add an Embed element and paste the code.'],
+    ['Wix', 'Use "Embed code" → "Embed HTML".'],
+    ['Shopify', 'Add a Custom Liquid section to any page.'],
+    ['Framer', 'Add an Embed component.'],
+    ['Squarespace, Carrd & any HTML site', 'Paste one line of code anywhere.'],
+    ['React & Next.js', 'Drop the script tag into your layout or a component.'],
+  ]},
+  { g: 'Collect stories', items: [
+    ['WhatsApp', 'Ready-written request messages with your collection link.'],
+    ['Email', 'Send story requests and reminders from ClientTales.'],
+    ['QR codes', 'Download a QR code for reception desks, events and packaging.'],
+  ]},
+  { g: 'Import reviews you already have', items: [
+    ['X (Twitter)', 'Paste a post link and it imports automatically.'],
+    ['Google reviews, LinkedIn & other sites', 'Save reviews with the ClientTales browser extension.'],
+  ]},
+  { g: 'For developers & AI', items: [
+    ['REST API', 'Read and add spaces and stories (Growth plan and above).'],
+    ['MCP server', 'Let AI assistants search and use your approved stories.'],
+    ['Custom domains', 'Host your collection page and Wall of Love on your own domain.'],
+  ]},
+];
+const soon = ['Zapier', 'HubSpot', 'Zoho CRM', 'Google Business Profile (official API)', 'Trustpilot', 'Chrome Web Store listing for the extension'];
+---
+<Layout
+  title="Integrations: WordPress, Wix, WhatsApp, API | ClientTales"
+  description="ClientTales works with WordPress, Webflow, Wix, Shopify, Framer and any website, plus WhatsApp, email, X imports, a REST API and an MCP server for AI."
+  active="product"
+  breadcrumbs={[{ name: 'Features', path: '/features/' }, { name: 'Integrations', path: '/integrations/' }]}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Integrations</span>
+    <h1>Works with the tools <em>you already use</em></h1>
+    <p class="sub">Collect testimonials over WhatsApp and email, import reviews from other sites, and show stories on any website builder with one line of code.</p>
+  </div>
+</section>
+
+{live.map((group) => (
+  <section class="section" style="padding-top:10px;padding-bottom:40px">
+    <div class="wrap">
+      <h2 style="font-size:30px;margin-bottom:20px">{group.g}</h2>
+      <div class="grid3">
+        {group.items.map(([n, d]) => <div class="c"><h3 style="font-size:20px">{n}</h3><p>{d}</p><span class="st ok" style="display:inline-block;margin-top:12px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px">Available</span></div>)}
+      </div>
+    </div>
+  </section>
+))}
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Coming <em>next</em></h2><p>We're working on these. Tell us which one matters most to you.</p>
+        <div class="widgets">{soon.map((s) => <span>{s}</span>)}</div>
+      </div>
+      <div style="text-align:right"><a href="/contact/" class="btn">Request an integration →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

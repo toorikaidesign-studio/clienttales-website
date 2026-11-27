@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Newest first. Add an entry each time a release goes live.
+const entries = [
+  {
+    date: '2026-11-27', title: 'Widgets, analytics, voice notes and agency mode',
+    items: [
+      '8 widget styles: Wall of Love, grid, list, carousel, marquee, single card, rating badge and popup',
+      'Widget analytics: views, visitors, plays, clicks and conversions, with no cookies',
+      'Voice notes as a new way for clients to share their story',
+      'Image cards for LinkedIn, Instagram and WhatsApp Status',
+      'Custom domains for collection pages and Walls of Love',
+      'Agency mode: white-label branding, client portals and monthly reports',
+      'API keys, a REST API and an MCP server for AI assistants',
+      'Browser extension to save reviews from other sites, and automatic X post imports',
+      '"Remove my story" link for every story giver, and an "Edited" marker on changed stories',
+    ],
+  },
+  {
+    date: '', title: 'Launch features',
+    items: [
+      'Email sign-in, workspaces and spaces',
+      'Collection page editor with live preview',
+      'Text and video stories, logo and photo uploads',
+      'Inbox to approve, edit and export stories',
+      'Wall of Love with layouts and a one-line embed',
+      'Case study builder: typed or spoken answers become a structured story with a public page',
+      'NPS surveys with automatic routing: promoters are invited to share a story',
+      'Daily brand monitor for mentions of your business',
+    ],
+  },
+];
+const fmt = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Layout
+  title="Changelog: What's New in ClientTales"
+  description="New features and improvements in ClientTales, the testimonial and case study software for agencies and service businesses."
+  active="resources"
+  breadcrumbs={[{ name: 'Changelog', path: '/changelog/' }]}
+>
+<section class="page-hero" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="kicker">Changelog</span>
+    <h1>What's <em>new</em></h1>
+    <p class="sub">Every improvement to ClientTales, newest first.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="wrap" style="max-width:860px;display:grid;gap:22px">
+    {entries.map((e) => (
+      <article class="c" style="padding:32px">
+        {e.date ? <time datetime={e.date} class="kicker">{fmt(e.date)}</time> : <span class="kicker">At launch</span>}
+        <h2 style="font-size:26px;margin:8px 0 14px">{e.title}</h2>
+        <ul style="padding-left:20px;display:grid;gap:8px">{e.items.map((i) => <li>{i}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</section>
+</Layout>

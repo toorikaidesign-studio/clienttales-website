@@ -5,7 +5,7 @@ const { active = '' } = Astro.props;
 <div class="announce">🎉 <b>Founders' lifetime deal</b> is open to the first 250 customers. <a href="/pricing/#lifetime" style="text-decoration:underline">See the deal →</a></div>
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo" aria-label="ClientTales home"><img src="/assets/logo.png" alt="ClientTales" width="163" height="34"></a>
+    <a href="/" class="logo" aria-label="ClientTales home"><picture><source srcset="/assets/logo.webp 1x, /assets/logo@2x.webp 2x" type="image/webp"><img src="/assets/logo.png" alt="ClientTales" width="172" height="34" fetchpriority="high"></picture></a>
     <nav class="links" id="links">
       <div class="dd"><a href="/features/" class={active === 'product' ? 'active' : undefined}>Product</a>
         <div class="menu wide">
@@ -13,20 +13,27 @@ const { active = '' } = Astro.props;
           <a href="/features/#collect"><i>💬</i><span><b>Collect</b><small>WhatsApp, email, QR, video &amp; voice</small></span></a>
           <a href="/features/#import"><i>📥</i><span><b>Import</b><small>Google, LinkedIn, X and more</small></span></a>
           <a href="/features/#manage"><i>🗂️</i><span><b>Manage</b><small>Inbox, tags, approvals</small></span></a>
-          <a href="/features/#nps"><i>📊</i><span><b>NPS surveys</b><small>Find your happiest clients</small></span></a>
+          <a href="/nps-surveys/"><i>📊</i><span><b>NPS surveys</b><small>Find your happiest clients</small></span></a>
           <h6>Share &amp; grow</h6>
           <a href="/widgets/"><i>🧩</i><span><b>Widgets &amp; Wall of Love</b><small>8 styles, one line of code</small></span></a>
           <a href="/case-studies/"><i>📄</i><span><b>Case study builder</b><small>AI turns answers into stories</small></span></a>
+          <a href="/video-testimonials/"><i>🎥</i><span><b>Video testimonials</b><small>Recorded on any phone</small></span></a>
+          <a href="/integrations/"><i>🔌</i><span><b>Integrations</b><small>WordPress, Wix, WhatsApp, API</small></span></a>
           <a href="/features/#analytics"><i>📈</i><span><b>Analytics</b><small>See what converts</small></span></a>
           <a href="/features/"><i>✨</i><span><b>All features</b><small>Everything in one place</small></span></a>
         </div>
       </div>
       <div class="dd"><a href="/use-cases/" class={active === 'usecases' ? 'active' : undefined}>Who it's for</a>
-        <div class="menu">
+        <div class="menu wide">
           <a href="/agencies/"><i>🏢</i><span><b>Agencies</b><small>White-label for every client</small></span></a>
-          <a href="/use-cases/#consultants"><i>🧭</i><span><b>Consultants &amp; coaches</b><small>Make your reputation visible</small></span></a>
-          <a href="/use-cases/#b2b"><i>💼</i><span><b>B2B &amp; IT services</b><small>Proof for long sales cycles</small></span></a>
-          <a href="/use-cases/#local"><i>🏥</i><span><b>Clinics &amp; local business</b><small>More 5-star reviews</small></span></a>
+          <a href="/testimonial-software-for-consultants/"><i>🧭</i><span><b>Consultants</b><small>Make your reputation visible</small></span></a>
+          <a href="/testimonial-software-for-coaches/"><i>🌱</i><span><b>Coaches</b><small>Show the transformation</small></span></a>
+          <a href="/testimonial-software-for-it-services/"><i>💼</i><span><b>IT services &amp; B2B</b><small>Proof for long sales cycles</small></span></a>
+          <a href="/testimonial-software-for-clinics/"><i>🏥</i><span><b>Clinics &amp; wellness</b><small>More 5-star reviews</small></span></a>
+          <a href="/testimonial-software-for-real-estate/"><i>🏠</i><span><b>Real estate</b><small>Trust from the last family</small></span></a>
+          <a href="/testimonial-software-for-education/"><i>🎓</i><span><b>Courses &amp; education</b><small>Student success stories</small></span></a>
+          <a href="/testimonial-software-for-saas/"><i>🚀</i><span><b>SaaS</b><small>Proof that converts</small></span></a>
+          <a href="/testimonial-software-for-freelancers/"><i>🎨</i><span><b>Freelancers</b><small>Win projects with proof</small></span></a>
           <a href="/use-cases/"><i>→</i><span><b>All use cases</b><small>See every industry</small></span></a>
         </div>
       </div>
@@ -35,7 +42,9 @@ const { active = '' } = Astro.props;
         <div class="menu">
           <a href="/blog/"><i>📝</i><span><b>Blog</b><small>Guides on social proof</small></span></a>
           <a href="/testimonial-questions/"><i>❓</i><span><b>Testimonial questions</b><small>Free question bank &amp; templates</small></span></a>
-          <a href="/compare/"><i>⚖️</i><span><b>Compare</b><small>ClientTales vs alternatives</small></span></a>
+          <a href="/tools/testimonial-writer/"><i>✍️</i><span><b>Free testimonial writer</b><small>Turn feedback into a story</small></span></a>
+          <a href="/compare/"><i>⚖️</i><span><b>Compare</b><small>Senja, Testimonial.to &amp; more</small></span></a>
+          <a href="/changelog/"><i>🆕</i><span><b>What's new</b><small>Latest improvements</small></span></a>
           <a href="/about/"><i>🌱</i><span><b>About us</b><small>Why we built ClientTales</small></span></a>
           <a href="/contact/"><i>✉️</i><span><b>Contact</b><small>Talk to a real person</small></span></a>
         </div>
