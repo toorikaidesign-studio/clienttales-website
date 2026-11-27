@@ -36,8 +36,8 @@ We may refuse a refund if an account was suspended for breaking our [terms of se
 
 ## How to ask for a refund
 
-Email **[billing@clienttales.com]** from your account email with your invoice number. Approved refunds go back to your original payment method within **[5–10 working days]**. GST is refunded along with the amount paid.
+Email **[hello@clienttales.com]** from your account email with your invoice number. Approved refunds go back to your original payment method within **[5–10 working days]**. GST is refunded along with the amount paid.
 
 ## Contact
 
-[Legal entity name] · [Registered address] · [billing@clienttales.com]
+[Legal entity name] · [Registered address] · [hello@clienttales.com]

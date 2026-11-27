@@ -89,13 +89,13 @@ You can ask to:
 - Nominate someone to exercise your rights if you can't
 - Complain to us, and then to the Data Protection Board of India or your local regulator
 
-Email **[privacy@clienttales.com]**. We'll reply within [30 days].
+Email **[hello@clienttales.com]**. We'll reply within [30 days].
 
 ## Grievance officer
 
 **[Name]**, Grievance Officer
 [Legal entity name], [Registered address]
-Email: [grievance@clienttales.com]
+Email: [hello@clienttales.com]
 
 ## Security
 
@@ -115,4 +115,4 @@ We'll update this page when our practices change, and email customers about impo
 
 ## Contact
 
-[Legal entity name] · [Registered address] · [privacy@clienttales.com]
+[Legal entity name] · [Registered address] · [hello@clienttales.com]
