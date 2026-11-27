@@ -1,0 +1,24 @@
+{
+  "name": "clienttales-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClientTales marketing website and blog (Astro + TinaCMS)",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tinacms dev -c \"astro dev\" --noTelemetry",
+    "dev:site": "astro dev",
+    "build": "node scripts/build.mjs",
+    "build:site": "astro build",
+    "preview": "astro preview",
+    "start": "astro preview --host 0.0.0.0 --port ${PORT:-3000}"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@tinacms/cli": "^4.0.5",
+    "astro": "^7.4.13",
+    "tinacms": "^3.15.2"
+  }
+}

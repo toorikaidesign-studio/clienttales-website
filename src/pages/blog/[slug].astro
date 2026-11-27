@@ -1,0 +1,74 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+const { post, all } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const fmt = (x: Date) => x.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const minutes = d.readingTime ?? Math.max(2, Math.round((post.body ?? '').split(/\s+/).length / 220));
+const toc = headings.filter((h) => h.depth === 2);
+const related = all.filter((p) => p.id !== post.id)
+  .sort((a, b) => (b.data.category === d.category ? 1 : 0) - (a.data.category === d.category ? 1 : 0))
+  .slice(0, 3);
+---
+<Layout
+  title={d.title.length > 47 ? d.title : `${d.title} | ClientTales`}
+  description={d.description}
+  active="resources"
+  breadcrumbs={[{ name: 'Blog', path: '/blog/' }, { name: d.title, path: `/blog/${post.id}/` }]}
+  article={{ headline: d.title, datePublished: d.pubDate.toISOString(), dateModified: d.updatedDate?.toISOString(), author: d.author, image: d.cover }}
+  ogImage={d.cover}
+>
+<article>
+  <header class="page-hero" style="padding-bottom:30px">
+    <div class="wrap">
+      <span class="crumb"><a href="/blog/">Blog</a> / {d.category}</span>
+      <h1 style="max-width:860px">{d.title}</h1>
+      <p class="sub">{d.description}</p>
+      <p class="fine" style="margin-top:18px">By {d.author} · <time datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time>{d.updatedDate && <> · Updated {fmt(d.updatedDate)}</>} · {minutes} min read</p>
+    </div>
+  </header>
+
+  {d.cover && <div class="wrap" style="max-width:960px"><img src={d.cover} alt="" style="width:100%;border-radius:24px;margin-bottom:40px" /></div>}
+
+  <div class="wrap post-layout">
+    {toc.length > 2 && (
+      <nav class="side-nav toc" aria-label="On this page">
+        <b style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 14px 6px">On this page</b>
+        {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+      </nav>
+    )}
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+</article>
+
+{related.length > 0 && (
+  <section class="section">
+    <div class="wrap">
+      <h2 style="font-size:32px;text-align:center;margin-bottom:30px">Keep reading</h2>
+      <div class="grid3">
+        {related.map((p) => (
+          <a href={`/blog/${p.id}/`} class="post"><div class="body"><span class="cat">{p.data.category}</span><h3>{p.data.title}</h3><p>{p.data.description}</p></div></a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Collect your first client story <em>in 2 minutes</em></h2><p>Send one WhatsApp link. Your client answers by text, video or voice note, and ClientTales turns it into a story.</p></div>
+      <div style="text-align:right"><a href="https://app.clienttales.com/signup" class="btn">Start free →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

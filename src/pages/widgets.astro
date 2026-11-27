@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [];
+const breadcrumbs = [{"name": "Features", "path": "/features/"}, {"name": "Widgets & Wall of Love", "path": "/widgets/"}];
+---
+<Layout
+  title="Testimonial Widgets & Wall of Love | ClientTales"
+  description="Show client testimonials on any website with 8 widget styles and a self-updating Wall of Love. One line of code for WordPress, Wix, Webflow and more."
+  active="product"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={false}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Testimonial widgets &amp; Wall of Love</span>
+    <h1>Put your proof <em>where people decide</em></h1>
+    <p class="sub">Embed testimonial widgets on any website. Your homepage, pricing page and checkout are where visitors hesitate. Add the right story at the right moment with one line of code. When you approve a new story, it appears instantly.</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup" class="btn btn-purple">Create your first widget</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">8 styles</span><h2>Testimonial widgets for <em>every page</em></h2></div>
+    <div class="grid4">
+      <div class="c lav"><span class="em">🧱</span><h3>Wall of Love</h3><p>A masonry wall of every story. Perfect for a dedicated "Client stories" page.</p></div>
+      <div class="c"><span class="em">🎠</span><h3>Carousel</h3><p>Slide through featured stories. Great for homepages.</p></div>
+      <div class="c peach"><span class="em">〰️</span><h3>Marquee</h3><p>A slow-scrolling ribbon of quotes. Adds life without taking space.</p></div>
+      <div class="c"><span class="em">▦</span><h3>Grid</h3><p>A tidy grid of 3–9 stories for service pages.</p></div>
+      <div class="c"><span class="em">⭐</span><h3>Rating badge</h3><p>Your average rating and story count, in the header or footer.</p></div>
+      <div class="c mint"><span class="em">💭</span><h3>Popup</h3><p>A small story slides in at the corner to reassure hesitant visitors.</p></div>
+      <div class="c"><span class="em">🃏</span><h3>Single card</h3><p>One powerful story next to a pricing table or sign-up form.</p></div>
+      <div class="c sky"><span class="em">☰</span><h3>List</h3><p>A simple, fast-loading list for blogs and landing pages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="wall" style="padding-top:20px">
+  <div class="wrap">
+    <div class="frow">
+      <div class="ftext">
+        <span class="kicker">Wall of Love</span>
+        <h2>A Wall of Love page, <em>hosted for you</em></h2>
+        <p class="sub">Every workspace gets a public Wall of Love page you can link from your email signature, proposals and Instagram bio. Use our link or your own domain.</p>
+        <ul>
+          <li>Hosted page at clienttales.com/your-name or your own domain</li>
+          <li>Filter by service, so prospects see stories like theirs</li>
+          <li>Video, voice and text stories side by side</li>
+          <li>Your logo and colours, with no ClientTales branding on paid plans</li>
+        </ul>
+      </div>
+      <div class="fvis lav">
+        <div class="mini" style="columns:2;column-gap:12px">
+          <div class="mock" style="break-inside:avoid"><div class="stars">★★★★★</div><p style="color:var(--ink);font-family:var(--serif);font-size:15px">"A full story back the same day."</p></div>
+          <div class="mock" style="break-inside:avoid;background:linear-gradient(140deg,#8B5CF6,#2E1065);height:120px;display:grid;place-items:center;color:#fff;font-size:26px">▶</div>
+          <div class="mock" style="break-inside:avoid"><div class="stars">★★★★★</div><p style="color:var(--ink);font-family:var(--serif);font-size:15px">"Won us a ₹12 lakh retainer."</p></div>
+          <div class="mock" style="break-inside:avoid"><div class="stars">★★★★★</div><p style="color:var(--ink);font-family:var(--serif);font-size:15px">"Set up in 10 minutes."</p></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted)">Example stories for illustration</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">How to add it</span><h2>Embed testimonials on your website in <em>3 steps</em></h2></div>
+    <div class="nsteps" style="grid-template-columns:repeat(3,1fr)">
+      <div><h3>Pick a style</h3><p>Choose a widget and the stories to show: all, featured, or by tag.</p></div>
+      <div><h3>Match your brand</h3><p>Set colours, fonts, corners and light or dark mode. The preview updates live.</p></div>
+      <div><h3>Paste one line</h3><p>Copy the embed code into any website builder. That's it.</p></div>
+    </div>
+    <div class="mock" style="max-width:760px;margin:34px auto 0;background:var(--ink);font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#C4B5FD;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <span id="embed">&lt;script src="https://app.clienttales.com/embed.js" data-widget="wall-brightlane" async&gt;&lt;/script&gt;</span>
+      <button class="copy-btn" data-copy="embed">Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Works everywhere</span><h2>Fits the site <em>you already have</em></h2></div>
+    <div class="pill-row" style="justify-content:center;gap:12px">
+      <span>WordPress</span><span>Webflow</span><span>Wix</span><span>Shopify</span><span>Framer</span><span>Squarespace</span><span>Carrd</span><span>Notion sites</span><span>Custom HTML</span><span>React &amp; Next.js</span>
+    </div>
+    <div class="grid3" style="margin-top:46px">
+      <div class="c"><span class="em">⚡</span><h3>Fast by design</h3><p>Widgets load after your page, so your site speed and SEO aren't affected.</p></div>
+      <div class="c"><span class="em">📱</span><h3>Mobile-first</h3><p>Every style looks right on phones, where most of your visitors are.</p></div>
+      <div class="c"><span class="em">🔎</span><h3>SEO friendly</h3><p>Review schema helps search engines understand and show your ratings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Your next visitor is <em>deciding right now.</em></h2><p>Give them a reason to say yes. Free plan includes 1 widget.</p></div>
+      <div style="text-align:right"><a href="https://app.clienttales.com/signup" class="btn">Create a widget free →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

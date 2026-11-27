@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [];
+const breadcrumbs = [{"name": "Features", "path": "/features/"}];
+---
+<Layout
+  title="Testimonial Software Features | ClientTales"
+  description="Collect testimonials on WhatsApp, import Google and LinkedIn reviews, approve stories, embed widgets, build case studies and track results."
+  active="product"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={false}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Testimonial software features</span>
+    <h1>Everything between <em>"they loved it"</em> and "they're on our website"</h1>
+    <p class="sub">ClientTales is testimonial software that handles the whole journey: asking, collecting, approving, publishing and measuring. No more screenshots in a folder called "testimonials-final-2".</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup" class="btn btn-purple">Start free</a><a href="/pricing/" class="btn btn-line">See pricing</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats">
+      <div><strong>2 min</strong><span>for a client to share a story</span></div>
+      <div><strong>3</strong><span>formats: text, video, voice</span></div>
+      <div><strong>8</strong><span>widget styles for your site</span></div>
+      <div><strong>1 line</strong><span>of code to embed anywhere</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:30px">
+  <div class="wrap rows-alt">
+
+    <div class="frow" id="collect">
+      <div class="ftext">
+        <span class="kicker">Collect</span>
+        <h2>Collect testimonials where clients <em>actually reply</em></h2>
+        <p class="sub">Most testimonial requests die in an inbox. ClientTales gives you a branded link you can send on WhatsApp, email or SMS, or print as a QR code, plus a ready-written message so asking takes seconds.</p>
+        <ul>
+          <li>One-tap WhatsApp message with your link already in it</li>
+          <li>Guided "before, change, result" questions you can edit</li>
+          <li>Text, video (recorded on the phone) or voice notes</li>
+          <li>Star rating, photo, job title and company logo</li>
+          <li>Polite automatic reminders, so you never have to chase</li>
+        </ul>
+      </div>
+      <div class="fvis peach">
+        <div class="mock"><h5>Share your story with Brightlane</h5><p>3 quick questions · about 2 minutes</p>
+          <div class="pill-row"><span class="on">✍️ Write</span><span>🎥 Record video</span><span>🎙️ Voice note</span></div></div>
+        <div class="mock"><p style="color:var(--purple);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.08em">Question 2 of 3</p><h5>What changed after we worked together?</h5><p>Numbers help, like leads, sales or time saved.</p></div>
+        <div class="mock" style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:var(--wa);display:inline-block"></span><p><b style="color:var(--ink)">Sent on WhatsApp</b> · reminder in 3 days</p></div>
+      </div>
+    </div>
+
+    <div class="frow flip" id="import">
+      <div class="ftext">
+        <span class="kicker">Import</span>
+        <h2>Import Google reviews and <em>praise you already have</em></h2>
+        <p class="sub">You probably have great reviews scattered everywhere. Pull them into one place in a few clicks, with a link back to the original so visitors know they're real.</p>
+        <ul>
+          <li>Google reviews, LinkedIn recommendations and X posts</li>
+          <li>Browser extension: save praise from any page</li>
+          <li>Paste in WhatsApp or email feedback (with the client's permission)</li>
+          <li>Source badges link to the original review</li>
+        </ul>
+      </div>
+      <div class="fvis sky">
+        <div class="mock"><div class="stars">★★★★★</div><h5>"Fast, clear and genuinely helpful."</h5><p>Imported from Google · 2 days ago</p></div>
+        <div class="mock"><h5>"Best decision we made for our launch."</h5><p>Imported from LinkedIn recommendation</p></div>
+        <div class="mock"><h5>"Shipped in a week. Wow."</h5><p>Imported from X · links to original post</p></div>
+      </div>
+    </div>
+
+    <div class="frow" id="manage">
+      <div class="ftext">
+        <span class="kicker">Manage</span>
+        <h2>Manage testimonials in <em>one inbox</em></h2>
+        <p class="sub">Every story lands in your inbox. Approve, edit typos, tag by service or industry, and find the perfect story for any proposal in seconds.</p>
+        <ul>
+          <li>Approve, hide or feature stories with one click</li>
+          <li>Tags for service, industry, city and result</li>
+          <li>Search and filter across every space</li>
+          <li>"Edited" marker so changes stay transparent</li>
+          <li>Clients can withdraw their story at any time</li>
+        </ul>
+      </div>
+      <div class="fvis">
+        <div class="inbox-row"><span class="dot" style="background:#F97316;width:30px;height:30px">A</span><span><b style="color:var(--ink)">Arjun K.</b> · Website redesign</span><span class="st new">New</span></div>
+        <div class="inbox-row"><span class="dot" style="background:#0EA5E9;width:30px;height:30px">S</span><span><b style="color:var(--ink)">Sneha R.</b> · 🎥 Video, 0:48</span><span class="st ok">Approved</span></div>
+        <div class="inbox-row"><span class="dot" style="background:#10B981;width:30px;height:30px">V</span><span><b style="color:var(--ink)">Vikram S.</b> · 🎙️ Voice note</span><span class="st wait">Waiting for client</span></div>
+        <div class="inbox-row"><span class="dot" style="background:#6D28D9;width:30px;height:30px">N</span><span><b style="color:var(--ink)">Nisha J.</b> · SEO retainer</span><span class="st ok">Approved</span></div>
+        <div class="pill-row" style="margin-top:16px"><span>#branding</span><span>#coimbatore</span><span>#saas</span><span>#leads-up</span></div>
+      </div>
+    </div>
+
+    <div class="frow flip" id="share">
+      <div class="ftext">
+        <span class="kicker">Share</span>
+        <h2>One story, <em>ten places</em> to use it</h2>
+        <p class="sub">A good story should work hard. Publish it on your site, turn it into a social post, drop it into a proposal, or link to it from your email signature.</p>
+        <ul>
+          <li>8 website widgets and a hosted Wall of Love page</li>
+          <li>Image cards for LinkedIn, Instagram and WhatsApp Status</li>
+          <li>Case study pages and PDFs</li>
+          <li>Your own domain, like stories.youragency.com</li>
+        </ul>
+        <a href="/widgets/" class="btn btn-line" style="margin-top:24px">See the widgets →</a>
+      </div>
+      <div class="fvis dark">
+        <p style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#C4B5FD;font-weight:700">Image card · LinkedIn</p>
+        <div style="background:var(--paper);border-radius:18px;padding:26px;margin-top:14px;color:var(--ink)">
+          <div style="color:var(--star);letter-spacing:2px">★★★★★</div>
+          <p style="font-family:var(--serif);font-size:22px;line-height:1.3;margin:10px 0 16px;color:var(--ink)">"Our enquiries tripled in four months."</p>
+          <div class="person"><div class="dot" style="background:#8B5CF6">R</div><div><b>Riya M.</b>Founder, Lumen Studio</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frow" id="nps">
+      <div class="ftext">
+        <span class="kicker">NPS surveys</span>
+        <h2>Ask the <em>right</em> clients first</h2>
+        <p class="sub">Send a quick "How likely are you to recommend us?" survey. Clients who score 9 or 10 are invited to share a story automatically. Lower scores come to you privately, so you can fix things first.</p>
+        <ul>
+          <li>Automatic routing by score</li>
+          <li>Private feedback for unhappy clients</li>
+          <li>Track your NPS over time</li>
+        </ul>
+      </div>
+      <div class="fvis mint">
+        <div class="mock"><h5>How likely are you to recommend us?</h5>
+          <div class="pill-row"><span>6</span><span>7</span><span>8</span><span class="on">9</span><span>10</span></div></div>
+        <div class="mock"><p><b style="color:#15803D">Score 9 →</b> Thanks! Would you share a short story about working with us?</p></div>
+        <div class="mock"><p><b style="color:#B45309">Score 6 →</b> Sent privately to you. Not published.</p></div>
+      </div>
+    </div>
+
+    <div class="frow flip" id="analytics">
+      <div class="ftext">
+        <span class="kicker">Analytics</span>
+        <h2>Know which stories <em>bring in business</em></h2>
+        <p class="sub">See how often your widgets are seen, which videos get played and which stories lead to clicks and sign-ups. No cookies, no consent banners needed.</p>
+        <ul>
+          <li>Views, visitors, plays and clicks per widget</li>
+          <li>Conversion tracking on your thank-you page</li>
+          <li>Monthly reports, perfect for agency clients</li>
+        </ul>
+      </div>
+      <div class="fvis lav">
+        <div class="mock"><p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Wall of Love · last 30 days</p>
+          <div style="display:flex;gap:24px;margin-top:10px"><div><strong style="font-family:var(--serif);font-size:30px;color:var(--ink)">12,480</strong><p>views</p></div><div><strong style="font-family:var(--serif);font-size:30px;color:var(--ink)">846</strong><p>video plays</p></div><div><strong style="font-family:var(--serif);font-size:30px;color:var(--purple)">3.2%</strong><p>conversion</p></div></div>
+          <div class="bars"><i style="height:35%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:61%"></i><i style="height:74%"></i><i style="height:88%"></i></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted)">Example figures for illustration</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="head"><span class="kicker">And there's more</span><h2>Small things that <em>make a big difference</em></h2></div>
+    <div class="grid3">
+      <div class="c"><span class="em">🌐</span><h3>Custom domains</h3><p>Host your Wall of Love and collection page on your own domain.</p></div>
+      <div class="c"><span class="em">🏷️</span><h3>Your branding</h3><p>Logo, colours and your own thank-you message on every page.</p></div>
+      <div class="c"><span class="em">🔐</span><h3>Consent built in</h3><p>Clients approve before publishing and can withdraw any time.</p></div>
+      <div class="c"><span class="em">🔌</span><h3>API &amp; AI assistants</h3><p>REST API and an MCP server so your tools and AI assistants can use your stories.</p></div>
+      <div class="c"><span class="em">👥</span><h3>Team seats &amp; roles</h3><p>Invite your team with the right permissions for each person.</p></div>
+      <div class="c"><span class="em">🔎</span><h3>SEO &amp; AI search ready</h3><p>Review schema and public story pages help you show up in Google and AI answers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Ready to collect your <em>first story?</em></h2><p>It's free, and your first request can go out in under 5 minutes.</p></div>
+      <div style="text-align:right"><a href="https://app.clienttales.com/signup" class="btn">Start free, no card needed →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

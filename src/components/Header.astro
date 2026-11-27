@@ -1,0 +1,50 @@
+---
+interface Props { active?: string }
+const { active = '' } = Astro.props;
+---
+<div class="announce">🎉 <b>Founders' lifetime deal</b> is open to the first 250 customers. <a href="/pricing/#lifetime" style="text-decoration:underline">See the deal →</a></div>
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="ClientTales home"><img src="/assets/logo.png" alt="ClientTales" width="163" height="34"></a>
+    <nav class="links" id="links">
+      <div class="dd"><a href="/features/" class={active === 'product' ? 'active' : undefined}>Product</a>
+        <div class="menu wide">
+          <h6>Collect &amp; manage</h6>
+          <a href="/features/#collect"><i>💬</i><span><b>Collect</b><small>WhatsApp, email, QR, video &amp; voice</small></span></a>
+          <a href="/features/#import"><i>📥</i><span><b>Import</b><small>Google, LinkedIn, X and more</small></span></a>
+          <a href="/features/#manage"><i>🗂️</i><span><b>Manage</b><small>Inbox, tags, approvals</small></span></a>
+          <a href="/features/#nps"><i>📊</i><span><b>NPS surveys</b><small>Find your happiest clients</small></span></a>
+          <h6>Share &amp; grow</h6>
+          <a href="/widgets/"><i>🧩</i><span><b>Widgets &amp; Wall of Love</b><small>8 styles, one line of code</small></span></a>
+          <a href="/case-studies/"><i>📄</i><span><b>Case study builder</b><small>AI turns answers into stories</small></span></a>
+          <a href="/features/#analytics"><i>📈</i><span><b>Analytics</b><small>See what converts</small></span></a>
+          <a href="/features/"><i>✨</i><span><b>All features</b><small>Everything in one place</small></span></a>
+        </div>
+      </div>
+      <div class="dd"><a href="/use-cases/" class={active === 'usecases' ? 'active' : undefined}>Who it's for</a>
+        <div class="menu">
+          <a href="/agencies/"><i>🏢</i><span><b>Agencies</b><small>White-label for every client</small></span></a>
+          <a href="/use-cases/#consultants"><i>🧭</i><span><b>Consultants &amp; coaches</b><small>Make your reputation visible</small></span></a>
+          <a href="/use-cases/#b2b"><i>💼</i><span><b>B2B &amp; IT services</b><small>Proof for long sales cycles</small></span></a>
+          <a href="/use-cases/#local"><i>🏥</i><span><b>Clinics &amp; local business</b><small>More 5-star reviews</small></span></a>
+          <a href="/use-cases/"><i>→</i><span><b>All use cases</b><small>See every industry</small></span></a>
+        </div>
+      </div>
+      <a href="/pricing/" class={active === 'pricing' ? 'active' : undefined}>Pricing</a>
+      <div class="dd"><a href="/blog/" class={active === 'resources' ? 'active' : undefined}>Resources</a>
+        <div class="menu">
+          <a href="/blog/"><i>📝</i><span><b>Blog</b><small>Guides on social proof</small></span></a>
+          <a href="/testimonial-questions/"><i>❓</i><span><b>Testimonial questions</b><small>Free question bank &amp; templates</small></span></a>
+          <a href="/compare/"><i>⚖️</i><span><b>Compare</b><small>ClientTales vs alternatives</small></span></a>
+          <a href="/about/"><i>🌱</i><span><b>About us</b><small>Why we built ClientTales</small></span></a>
+          <a href="/contact/"><i>✉️</i><span><b>Contact</b><small>Talk to a real person</small></span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-r">
+      <a class="login" href="https://app.clienttales.com/login">Log in</a>
+      <a class="btn btn-dark" href="https://app.clienttales.com/signup" style="padding:11px 20px">Start free</a>
+      <button class="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>

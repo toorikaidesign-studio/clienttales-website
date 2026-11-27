@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [];
+const breadcrumbs = [{"name": "About", "path": "/about/"}];
+---
+<Layout
+  title="About ClientTales: Testimonial Software Made in India"
+  description="ClientTales was built in India by people who run a branding agency and know how hard it is to get good client stories. Here's our story."
+  active="resources"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={false}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">About us</span>
+    <h1>We built the tool <em>we needed</em> ourselves</h1>
+    <p class="sub">ClientTales comes from years of running a personal branding and marketing agency, and of chasing clients for testimonials they'd happily give, if only it were easier.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="placeholder-note">Draft story. Mani, please check the details and add your own words, photo and dates before publishing.</div>
+    <div class="story-text">
+      <p>At our agency, we kept seeing the same thing. A client would message us on WhatsApp: "This is amazing, thank you so much!" We'd reply, "Would you mind writing a short testimonial?" They'd say "Of course!" And then nothing. Not because they didn't mean it, but because writing a testimonial is a strange, blank-page task that's easy to put off.</p>
+      <p>The praise was real. It was just stuck in chats, emails and calls where no future client could see it. Meanwhile, the businesses we worked with were losing deals to competitors who simply had better proof on their website.</p>
+      <p>The testimonial tools we tried were built for a different world: priced in dollars, designed for software companies, and focused on one-line quotes. We wanted something that worked the way our clients do. A WhatsApp link, a few guided questions, a voice note if typing feels like too much, and a proper story at the end.</p>
+      <p>So we built ClientTales. It's made in India for agencies, consultants and service businesses everywhere, who win work because people trust them, and deserve an easy way to show it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">What we believe</span><h2>Our <em>principles</em></h2></div>
+    <div class="values">
+      <div class="c peach"><span class="em">🤝</span><h3>Real stories only</h3><p>Every story comes from a real client, with their approval. Our AI helps shape their words, never invents them.</p></div>
+      <div class="c lav"><span class="em">⏱️</span><h3>Respect clients' time</h3><p>If sharing a story takes more than 2 minutes, we've failed. Simplicity beats features.</p></div>
+      <div class="c mint"><span class="em">₹</span><h3>Fair for small businesses</h3><p>Pricing that makes sense for a 5-person agency in Coimbatore, not just a funded startup in San Francisco.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Have a story about <em>ClientTales?</em></h2><p>We'd love to hear it. And yes, we'll send you a ClientTales link to share it.</p></div>
+      <div style="text-align:right"><a href="/contact/" class="btn">Say hello →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

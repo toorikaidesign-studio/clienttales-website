@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [];
+const breadcrumbs = [{"name": "Contact", "path": "/contact/"}];
+---
+<Layout
+  title="Contact ClientTales: Talk to Our Team"
+  description="Talk to a real person at ClientTales. Questions about plans, agency partnerships, migration or a demo? Message us on WhatsApp or send a note."
+  active="resources"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={false}
+>
+<section class="page-hero" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="kicker">Contact</span>
+    <h1>Talk to a <em>real person</em></h1>
+    <p class="sub">Questions about plans, a demo for your agency, or help moving from another tool? We usually reply within one working day.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start" id="contactGrid">
+    <div style="display:grid;gap:16px">
+      <a class="c mint" href="https://wa.me/910000000000"><span class="em">💬</span><h3>WhatsApp us</h3><p>The fastest way to reach us, Monday to Saturday, 10am–7pm IST.</p><span class="more">Open WhatsApp →</span></a>
+      <a class="c lav" href="mailto:hello@clienttales.com"><span class="em">✉️</span><h3>Email</h3><p>hello@clienttales.com, for anything at all.</p></a>
+      <div class="c peach"><span class="em">📅</span><h3>Agency demo</h3><p>A 20-minute walkthrough of agency mode using your own client list.</p></div>
+    </div>
+    <form class="form" id="contactForm">
+      <div class="row2">
+        <label>Your name<input name="name" required placeholder="Priya Sharma"></label>
+        <label>Work email<input name="email" type="email" required placeholder="priya@agency.com"></label>
+      </div>
+      <div class="row2">
+        <label>Company<input name="company" placeholder="Brightlane Agency"></label>
+        <label>WhatsApp number<input name="phone" placeholder="+91"></label>
+      </div>
+      <label>What's this about?
+        <select name="topic"><option>A question about plans</option><option>Agency demo</option><option>Partner / referral programme</option><option>Moving from another tool</option><option>Support</option><option>Something else</option></select>
+      </label>
+      <label>Message<textarea name="message" rows="5" placeholder="Tell us a little about what you need"></textarea></label>
+      <button class="btn btn-purple" type="submit" style="justify-content:center">Send message</button>
+      <div class="ok-msg">Thanks! We've got your message and will reply within one working day.</div>
+    </form>
+  </div>
+</section>
+<style is:global>@media (max-width:900px){#contactGrid{grid-template-columns:1fr!important}}</style>
+</Layout>

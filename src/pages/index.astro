@@ -1,0 +1,308 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [
+ {
+  "q": "Do my clients need an account or an app?",
+  "a": "No. They open your link on any phone or computer, answer a few questions, and submit. It takes about 2 minutes."
+ },
+ {
+  "q": "Does the AI make up testimonials?",
+  "a": "No. The AI only reshapes what your client actually said. The client reviews and approves the final story before you can publish it."
+ },
+ {
+  "q": "Can clients remove their story later?",
+  "a": "Yes. Every client gets a receipt with a link to withdraw their story at any time. It's removed from every widget."
+ },
+ {
+  "q": "Will it work on my website?",
+  "a": "Yes. Copy one line of code into WordPress, Webflow, Wix, Shopify, Framer or any custom site."
+ },
+ {
+  "q": "Do you give GST invoices?",
+  "a": "Yes. Indian customers pay in INR by UPI, card or net banking and get GST invoices."
+ }
+];
+const breadcrumbs = [];
+---
+<Layout
+  title="ClientTales: Testimonial Software for Service Businesses"
+  description="Testimonial software for agencies and service businesses. Collect testimonials, video reviews and ratings on WhatsApp and turn them into case studies."
+  active=""
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={true}
+>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="avatars">
+      <div class="avs"><span style="background:#8B5CF6">A</span><span style="background:#F97316">M</span><span style="background:#10B981">V</span><span style="background:#0EA5E9">S</span></div>
+      Made for agencies, consultants &amp; service businesses
+    </div>
+    <h1>Every happy client has a story. <span class="scribble"><em>Let them tell it.</em><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 140 4, 200 10 S 280 16, 297 6" fill="none" stroke="#C4B5FD" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+    <p class="sub">ClientTales is testimonial software for agencies, consultants and service businesses. Collect testimonials, video stories and ratings over WhatsApp in 2 minutes. ClientTales turns them into case studies and widgets that win your next client.</p>
+    <div class="hero-cta">
+      <a href="https://app.clienttales.com/signup" class="btn btn-purple">Collect your first story, free</a>
+      <a href="#demo" class="btn btn-line">Watch it work ↓</a>
+    </div>
+    <p class="fine">Free forever plan · No card needed · INR, UPI &amp; GST invoices</p>
+
+    <div class="collage" aria-hidden="true">
+      <div class="tile t1">
+        <div class="wa-mini"><i></i> Collected on WhatsApp</div>
+        <div class="stars">★★★★★</div>
+        <p>"They didn't just build our site, they rebuilt how we sell."</p>
+        <div class="person"><div class="dot" style="background:#F97316">M</div><div><b>Meera T.</b>Founder, D2C brand</div></div>
+      </div>
+      <div class="tile t2">
+        <div class="stars">★★★★★</div>
+        <p>"Inbound leads went from 3 to 9 a month in four months."</p>
+        <div class="person"><div class="dot" style="background:#8B5CF6">R</div><div><b>Riya M.</b>Lumen Studio</div></div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="brand"><i>☀️</i> Brightlane Agency</div>
+          <h5>Share your story with us</h5>
+          <p>3 quick questions · about 2 minutes</p>
+          <div class="q"><b>Before</b>What was hard before we worked together?</div>
+          <div class="q"><b>Result</b>What changed? Any numbers you can share?</div>
+          <div class="opts"><span class="on">✍️ Text</span><span>🎥 Video</span><span>🎙️ Voice</span></div>
+          <div class="big-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="tile t3">
+        <div class="stars">★★★★★</div>
+        <p>"Voice note, done in a minute. So easy."</p>
+        <div class="person"><div class="dot" style="background:#10B981">V</div><div><b>Vikram S.</b>IT services</div></div>
+      </div>
+      <div class="tile t4">
+        <div class="k">Your Wall of Love</div>
+        <strong>4.9 ★</strong>
+        <small>from 128 client stories</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Testimonials</span><span>Video stories</span><span>Case studies</span><span>Star ratings</span><span>Voice notes</span><span>Wall of Love</span><span>Google reviews</span><span>NPS surveys</span>
+      <span>Testimonials</span><span>Video stories</span><span>Case studies</span><span>Star ratings</span><span>Voice notes</span><span>Wall of Love</span><span>Google reviews</span><span>NPS surveys</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE DEMO ============ -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">The magic part</span>
+      <h2>From a messy WhatsApp reply to a story that <em>sells</em></h2>
+      <p class="sub">Clients rarely write great testimonials. They don't have to. Our AI story builder shapes their words into a clear before → after → result story, and they approve it before it goes live.</p>
+    </div>
+    <div class="demo">
+      <div class="raw">
+        <div class="label"><span>What the client sent</span><span>💬 WhatsApp</span></div>
+        <div class="chat">
+          <div class="msg">hey! honestly you guys were great 🙌<small>6:14 pm</small></div>
+          <div class="msg">before this our website got like 2-3 enquiries a month. now its around 9-10, mostly from linkedin posts you planned<small>6:15 pm</small></div>
+          <div class="msg">took maybe 4 months. team is very happy 😊<small>6:15 pm</small></div>
+        </div>
+      </div>
+      <div class="arrow">
+        <button id="buildBtn" aria-label="Build the story">✨</button>
+        <small>Click to build the story</small>
+      </div>
+      <div class="result" id="result">
+        <div class="empty">Your polished client story will appear here</div>
+        <div class="story">
+          <div class="label"><span>The ClientTales story</span><span style="color:#16A34A">✓ Approved by client</span></div>
+          <div class="stars" style="color:var(--star)">★★★★★</div>
+          <h4>"Our enquiries tripled in four months"</h4>
+          <div class="rows">
+            <div><b>Before</b><span>2–3 website enquiries a month</span></div>
+            <div><b>Changed</b><span>A planned LinkedIn content engine</span></div>
+            <div><b>Result</b><span>9–10 enquiries a month within 4 months</span></div>
+          </div>
+          <div class="pull">"Honestly, you guys were great. The whole team is very happy."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENTO FEATURES ============ -->
+<section class="section" id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Everything in one place</span>
+      <h2>Collect testimonials once. <em>Use them everywhere.</em></h2>
+    </div>
+    <div class="bento">
+      <div class="b b1">
+        <h3>A Wall of Love that updates itself</h3>
+        <p>Approve a story and it appears on your site instantly. Choose from 8 widget styles and embed them with one line of code.</p>
+        <div class="widgets"><span>Wall of Love</span><span>Carousel</span><span>Marquee</span><span>Grid</span><span>Rating badge</span><span>Popup</span><span>Single card</span><span>List</span></div>
+        <div class="mini-wall"><div><i></i><i></i></div><div><i></i><i></i></div><div><i></i><i></i></div></div>
+      </div>
+      <div class="b b2">
+        <span class="em">💬</span>
+        <h3>WhatsApp-first</h3>
+        <p>Send a ready-made request in one tap, where Indian clients actually reply.</p>
+      </div>
+      <div class="b b3">
+        <span class="em">🎥</span>
+        <h3>Video &amp; voice</h3>
+        <p>Clients record from their phone. No app, no login.</p>
+      </div>
+      <div class="b b4">
+        <span class="em">📄</span>
+        <h3>Case studies</h3>
+        <p>Turn a story into a web page, PDF or LinkedIn image for your sales deck.</p>
+      </div>
+      <div class="b b5">
+        <span class="em">⭐</span>
+        <h3>Rating badge</h3>
+        <p>Show your average rating on every page.</p>
+        <div class="badge"><strong>4.9</strong><div><div class="stars">★★★★★</div><small>128 stories</small></div></div>
+      </div>
+      <div class="b b6">
+        <h3>Agency mode</h3>
+        <p>Run testimonials for every client under your own brand, with white-label workspaces, custom domains, client approval portals and monthly reports.</p>
+        <div class="chips" style="margin-top:18px"><span style="background:var(--lav)">White-label</span><span style="background:var(--lav)">Client portals</span><span style="background:var(--lav)">Monthly reports</span></div>
+      </div>
+      <div class="b b7">
+        <h3>Know what converts</h3>
+        <p>Track views, plays, clicks and conversions for every widget and story.</p>
+        <div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:92%"></i></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:30px"><a href="/features/" class="btn btn-line">Explore all features →</a></p>
+  </div>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section class="section" id="usecases" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Who it's for</span>
+      <h2>Testimonial software for businesses that <em>win on trust</em></h2>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="0">Agencies</button>
+      <button data-tab="1">Consultants &amp; coaches</button>
+      <button data-tab="2">B2B &amp; IT services</button>
+      <button data-tab="3">Clinics &amp; local business</button>
+    </div>
+    <div class="panel on">
+      <div><h3>Win pitches with proof, not promises</h3><p class="sub">Turn every finished project into a case study, and run testimonials for your clients too, as a new service.</p>
+        <ul><li>Case studies by industry for every pitch deck</li><li>White-label Walls of Love for your clients</li><li>Client portal for approvals and monthly reports</li></ul></div>
+      <div class="visual"><div><strong>10+</strong><span>client brands from one dashboard</span></div></div>
+    </div>
+    <div class="panel">
+      <div><h3>Make your reputation visible</h3><p class="sub">Your best praise is stuck in DMs. Bring it onto your website and LinkedIn, where new clients can see it.</p>
+        <ul><li>Voice notes for clients who hate writing</li><li>LinkedIn-ready image cards</li><li>A personal Wall of Love page</li></ul></div>
+      <div class="visual"><div><strong>2 min</strong><span>for a client to share their story</span></div></div>
+    </div>
+    <div class="panel">
+      <div><h3>Give sales verified proof for every deal</h3><p class="sub">Long sales cycles need credible, specific stories. Organise them by industry, service and result.</p>
+        <ul><li>Tag stories by industry and service</li><li>One-page case study PDFs</li><li>API and browser extension for your team</li></ul></div>
+      <div class="visual"><div><strong>PDF</strong><span>case studies ready for every proposal</span></div></div>
+    </div>
+    <div class="panel">
+      <div><h3>More 5-star reviews, with less asking</h3><p class="sub">Send a WhatsApp link after every visit, or put a QR code at the counter. Happy customers leave a review in seconds.</p>
+        <ul><li>QR codes for the counter or reception</li><li>NPS survey to find your happiest customers</li><li>Rating badge on your website</li></ul></div>
+      <div class="visual"><div><strong>QR</strong><span>scan, rate, done</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WALL ============ -->
+<!-- NOTE: EXAMPLE stories for design only. Replace with real, approved client stories before launch. -->
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Wall of Love</span>
+      <h2>Proof that <em>feels human</em></h2>
+      <p class="sub">This is how your stories could look on your website. Example stories shown.</p>
+    </div>
+    <div class="wall">
+      <div class="w peach"><div class="stars">★★★★★</div><p>"We used to beg for testimonials over email. Now one WhatsApp link gets us a full story the same day."</p><div class="person"><div class="dot" style="background:#F97316">A</div><div><b>Arjun K.</b>Branding agency</div></div></div>
+      <div class="w"><div class="vid"></div><div class="stars">★★★★★</div><div class="person" style="margin-top:10px"><div class="dot" style="background:#0EA5E9">S</div><div><b>Sneha R.</b>Business coach · video story</div></div></div>
+      <div class="w lav"><div class="stars">★★★★★</div><p>"The case study PDF won us a ₹12 lakh retainer. The prospect said it was why they picked us."</p><div class="person"><div class="dot" style="background:#6D28D9">V</div><div><b>Vikram S.</b>IT services firm</div></div></div>
+      <div class="w"><div class="stars">★★★★★</div><p>"I run Walls of Love for 14 clients from one dashboard, all under our own brand."</p><div class="person"><div class="dot" style="background:#10B981">M</div><div><b>Meera T.</b>Digital agency</div></div></div>
+      <div class="w mint"><div class="stars">★★★★★</div><p>"Clients say more in a 60-second voice note than in a page of writing."</p><div class="person"><div class="dot" style="background:#059669">N</div><div><b>Nisha J.</b>Wellness clinic</div></div></div>
+      <div class="w"><div class="stars">★★★★★</div><p>"Set up in 10 minutes. The rating badge on our homepage lifted demo bookings."</p><div class="person"><div class="dot" style="background:#E11D48">R</div><div><b>Rahul P.</b>SaaS founder</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Pricing</span>
+      <h2>Start free. <em>Grow when you're ready.</em></h2>
+      <div class="bill" role="group" aria-label="Billing period">
+        <button class="on" data-bill="m">Monthly</button>
+        <button data-bill="y">Yearly <em>2 months free</em></button>
+      </div>
+    </div>
+    <div class="prices">
+      <div class="p">
+        <h3>Free</h3><div class="who">For trying it with your first clients</div>
+        <div class="amt" data-m="₹0" data-y="₹0">₹0<small> /month</small></div>
+        <ul><li>10 stories</li><li>1 widget</li><li>Text stories &amp; ratings</li><li>ClientTales branding</li></ul>
+        <a href="https://app.clienttales.com/signup" class="btn btn-line">Start free</a>
+      </div>
+      <div class="p">
+        <h3>Starter</h3><div class="who">For consultants, coaches and freelancers</div>
+        <div class="amt" data-m="₹799" data-y="₹666">₹799<small> /month</small></div>
+        <ul><li>Unlimited text stories</li><li>10 video stories</li><li>3 widgets</li><li>WhatsApp request links</li><li>Remove branding</li></ul>
+        <a href="https://app.clienttales.com/signup?plan=starter" class="btn btn-line">Choose Starter</a>
+      </div>
+      <div class="p hot">
+        <h3>Growth</h3><div class="who">For growing agencies and service firms</div>
+        <div class="amt" data-m="₹1,999" data-y="₹1,666">₹1,999<small> /month</small></div>
+        <ul><li>Unlimited video &amp; voice</li><li>AI story builder</li><li>Unlimited widgets</li><li>Case studies &amp; PDFs</li><li>Imports, API &amp; analytics</li><li>3 team seats</li></ul>
+        <a href="https://app.clienttales.com/signup?plan=growth" class="btn">Choose Growth →</a>
+      </div>
+    </div>
+    <div class="agency">
+      <div><h3>Agency</h3><p>10 client workspaces, white-label, custom domains, client portals and 10 seats.</p></div>
+      <div style="display:flex;align-items:center;gap:22px"><div class="amt" data-m="₹4,999" data-y="₹4,166">₹4,999<small> /month</small></div><a href="https://app.clienttales.com/signup?plan=agency" class="btn btn-dark">Choose Agency</a></div>
+    </div>
+    <p style="text-align:center;margin-top:22px"><a href="/pricing/" style="font-weight:700;color:var(--purple)">Compare every plan in detail →</a></p>
+    <p class="gst">Prices in INR, excluding 18% GST. Paying from outside India? USD pricing is shown at checkout.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="kicker">FAQ</span>
+      <h2 style="margin:14px 0 16px">Good questions</h2>
+      <p class="sub">Can't find what you need? Message us on WhatsApp and a real person will reply.</p>
+    </div>
+    <div>
+      <details open><summary>Do my clients need an account or an app?</summary><p>No. They open your link on any phone or computer, answer a few questions, and submit. It takes about 2 minutes.</p></details>
+      <details><summary>Does the AI make up testimonials?</summary><p>No. The AI only reshapes what your client actually said. The client reviews and approves the final story before you can publish it.</p></details>
+      <details><summary>Can clients remove their story later?</summary><p>Yes. Every client gets a receipt with a link to withdraw their story at any time. It's removed from every widget.</p></details>
+      <details><summary>Will it work on my website?</summary><p>Yes. Copy one line of code into WordPress, Webflow, Wix, Shopify, Framer or any custom site.</p></details>
+      <details><summary>Do you give GST invoices?</summary><p>Yes. Indian customers pay in INR by UPI, card or net banking and get GST invoices.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section style="padding:20px 0 0">
+  <div class="wrap">
+    <div class="final">
+      <span class="q-mark l">“</span><span class="q-mark r">”</span>
+      <h2>Your next client is reading <em>your last client's story.</em></h2>
+      <p>Make sure there's a good one to read. Collect your first story free, in less time than writing a follow-up email.</p>
+      <a href="https://app.clienttales.com/signup" class="btn">Start free, no card needed →</a>
+    </div>
+  </div>
+</section>
+</Layout>

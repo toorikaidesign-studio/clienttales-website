@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [];
+const breadcrumbs = [{"name": "Use cases", "path": "/use-cases/"}, {"name": "Agencies", "path": "/agencies/"}];
+---
+<Layout
+  title="White-Label Testimonial Software for Agencies | ClientTales"
+  description="White-label testimonial software for agencies. Win pitches with case studies and run a Wall of Love for every client, under your own brand."
+  active="usecases"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={false}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="crumb"><a href="/use-cases/">Who it's for</a> / Agencies</span>
+    <h1>Proof for your pitches. <em>A new service</em> for your clients.</h1>
+    <p class="sub">White-label testimonial software for agencies. Use ClientTales to collect case studies that win your next retainer, then offer testimonial management to your clients, under your own brand.</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup?plan=agency" class="btn btn-purple">Start your agency trial</a><a href="/contact/" class="btn btn-line">Book a 20-min demo</a></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="c peach" style="padding:36px">
+        <span class="kicker">For your agency</span>
+        <h3 style="font-size:28px;margin:10px 0">Win more pitches</h3>
+        <p>Turn every finished project into a case study, tagged by industry and service. When a prospect asks "have you done this before?", send three stories from their industry in seconds.</p>
+      </div>
+      <div class="c lav" style="padding:36px">
+        <span class="kicker">For your clients</span>
+        <h3 style="font-size:28px;margin:10px 0">Sell a new service</h3>
+        <p>Add "reviews and testimonials" to your retainers. Set up white-label collection pages and widgets for each client, and send them a monthly report with your logo on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap rows-alt">
+    <div class="frow">
+      <div class="ftext">
+        <span class="kicker">Workspaces</span>
+        <h2>Every client's testimonials in <em>one dashboard</em></h2>
+        <p class="sub">Each client gets their own workspace with their own branding, stories, widgets and team. You switch between them in one click.</p>
+        <ul><li>10 client workspaces on the Agency plan, with more as add-ons</li><li>Separate branding, domains and widgets per client</li><li>Invite client team members with limited access</li></ul>
+      </div>
+      <div class="fvis">
+        <div class="inbox-row"><span class="dot" style="background:#F97316;width:30px;height:30px">B</span><span><b style="color:var(--ink)">Bloom Dental</b> · 48 stories</span><span class="st ok">Live</span></div>
+        <div class="inbox-row"><span class="dot" style="background:#0EA5E9;width:30px;height:30px">K</span><span><b style="color:var(--ink)">Kaveri Realty</b> · 21 stories</span><span class="st ok">Live</span></div>
+        <div class="inbox-row"><span class="dot" style="background:#10B981;width:30px;height:30px">N</span><span><b style="color:var(--ink)">Nimbus SaaS</b> · 9 stories</span><span class="st new">3 new</span></div>
+        <div class="inbox-row"><span class="dot" style="background:#6D28D9;width:30px;height:30px">T</span><span><b style="color:var(--ink)">Thread &amp; Co.</b> · setting up</span><span class="st wait">Draft</span></div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:12px">Example client names for illustration</p>
+      </div>
+    </div>
+    <div class="frow flip">
+      <div class="ftext">
+        <span class="kicker">White-label</span>
+        <h2>White-label: your brand, <em>not ours</em></h2>
+        <p class="sub">Clients see your agency's name and logo everywhere: the collection page, the Wall of Love, emails and reports. ClientTales stays invisible.</p>
+        <ul><li>Agency name, logo and website on every page</li><li>Custom domains like reviews.yourclient.com</li><li>No ClientTales branding on widgets</li></ul>
+      </div>
+      <div class="fvis dark">
+        <p style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#C4B5FD;font-weight:700">Monthly report · prepared by Brightlane Agency</p>
+        <div style="background:var(--paper);border-radius:18px;padding:22px;margin-top:14px;color:var(--ink)">
+          <h5 style="font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:600">Bloom Dental · October</h5>
+          <div style="display:flex;gap:20px;margin-top:12px"><div><strong style="font-family:var(--serif);font-size:28px">12</strong><p style="font-size:12.5px;color:var(--muted)">new stories</p></div><div><strong style="font-family:var(--serif);font-size:28px">4.9★</strong><p style="font-size:12.5px;color:var(--muted)">average rating</p></div><div><strong style="font-family:var(--serif);font-size:28px">3,210</strong><p style="font-size:12.5px;color:var(--muted)">widget views</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="ftext">
+        <span class="kicker">Client portal</span>
+        <h2>Approvals without the <em>email ping-pong</em></h2>
+        <p class="sub">Send each client a private link where they can approve new stories and see their monthly report. No login needed, and links can expire.</p>
+        <ul><li>Private, expiring client links</li><li>Approve or hide stories in one click</li><li>Monthly report emailed automatically</li></ul>
+      </div>
+      <div class="fvis mint">
+        <div class="mock"><h5>3 stories waiting for your approval</h5><p>Shared by Brightlane Agency</p><div class="pill-row"><span class="on">Approve all</span><span>Review one by one</span></div></div>
+        <div class="mock"><div class="stars">★★★★★</div><p style="color:var(--ink)">"The team made my first visit completely stress-free."</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">The maths</span><h2>Turn one plan into <em>monthly profit</em></h2><p class="sub">An example of how agencies can resell testimonial management. Set your own prices.</p></div>
+    <div class="stats">
+      <div><strong>₹4,999</strong><span>Agency plan, per month</span></div>
+      <div><strong>10</strong><span>client workspaces included</span></div>
+      <div><strong>₹3,000</strong><span>example fee per client, per month</span></div>
+      <div><strong>₹25,001</strong><span>example monthly margin</span></div>
+    </div>
+    <p class="src-note">Example only: 10 clients × ₹3,000 = ₹30,000, minus ₹4,999 for the Agency plan. Prices exclude GST.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Partner with us. <em>Earn 25% recurring.</em></h2><p>Not ready to resell? Refer clients to ClientTales and earn 25% of their subscription every month they stay.</p></div>
+      <div style="text-align:right"><a href="/contact/" class="btn">Become a partner →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

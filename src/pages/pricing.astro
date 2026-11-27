@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [
+ {
+  "q": "Is the free plan really free forever?",
+  "a": "Yes. No card needed, no time limit. Upgrade only when you need more stories, video or widgets."
+ },
+ {
+  "q": "Which payment methods do you accept?",
+  "a": "In India: UPI, debit and credit cards, and net banking, billed in INR with a GST invoice. Outside India: cards, billed in USD."
+ },
+ {
+  "q": "Can I change or cancel my plan?",
+  "a": "Yes. Upgrade, downgrade or cancel any time from your settings. If you cancel, you keep access until the end of your billing period."
+ },
+ {
+  "q": "What happens to my stories if I downgrade?",
+  "a": "Nothing is deleted. If you're over the new plan's limits, extra widgets are paused until you upgrade again or reduce them."
+ },
+ {
+  "q": "Do you offer refunds?",
+  "a": "Yes. If ClientTales isn't right for you, ask within 14 days of your first payment for a full refund. See our refund policy for details."
+ },
+ {
+  "q": "Do you have discounts for non-profits or students?",
+  "a": "Yes. Contact us with details and we'll set you up with a discount."
+ }
+];
+const breadcrumbs = [{"name": "Pricing", "path": "/pricing/"}];
+---
+<Layout
+  title="Testimonial Software Pricing from ₹799/month | ClientTales"
+  description="Simple pricing in INR and USD. Free forever plan, Starter from ₹799/month, Growth ₹1,999/month and Agency ₹4,999/month. Pay yearly and get 2 months free."
+  active="pricing"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={true}
+>
+<section class="page-hero" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="kicker">Testimonial software pricing</span>
+    <h1>Fair pricing, <em>in your currency</em></h1>
+    <p class="sub">Start free and upgrade when stories start bringing in business. Indian customers pay in INR by UPI, card or net banking, with GST invoices.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <div class="bill" role="group" aria-label="Billing period"><button class="on" data-bill="m">Monthly</button><button data-bill="y">Yearly <em>2 months free</em></button></div>
+      <div class="bill" role="group" aria-label="Currency"><button class="on" data-cur="inr">₹ INR</button><button data-cur="usd">$ USD</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="prices four" style="grid-template-columns:repeat(4,1fr);max-width:none">
+      <div class="p"><h3>Free</h3><div class="who">Try it with your first clients</div>
+        <div class="amt" data-m="₹0" data-y="₹0">₹0<small> /month</small></div><small style="color:var(--muted)">forever</small>
+        <ul><li>10 stories</li><li>1 widget</li><li>Text stories &amp; star ratings</li><li>1 NPS survey &amp; 1 case study</li><li>ClientTales branding</li></ul>
+        <a href="https://app.clienttales.com/signup" class="btn btn-line">Start free</a></div>
+      <div class="p"><h3>Starter</h3><div class="who">Consultants, coaches, freelancers</div>
+        <div class="amt" data-m="₹799" data-y="₹666">₹799<small> /month</small></div><small style="color:var(--muted)" data-billnote>billed monthly</small>
+        <ul><li>Unlimited text stories</li><li>10 video stories</li><li>3 widgets</li><li>WhatsApp &amp; email requests (100/month)</li><li>Remove ClientTales branding</li><li>1 seat</li></ul>
+        <a href="https://app.clienttales.com/signup?plan=starter" class="btn btn-line">Choose Starter</a></div>
+      <div class="p hot"><h3>Growth</h3><div class="who">Growing agencies &amp; service firms</div>
+        <div class="amt" data-m="₹1,999" data-y="₹1,666">₹1,999<small> /month</small></div><small style="color:#B9B1DD" data-billnote>billed monthly</small>
+        <ul><li>Everything in Starter</li><li>Unlimited video &amp; voice</li><li>AI story builder &amp; case studies</li><li>Unlimited widgets</li><li>Imports, API &amp; analytics</li><li>Requests: 1,000/month</li><li>3 seats</li></ul>
+        <a href="https://app.clienttales.com/signup?plan=growth" class="btn">Choose Growth →</a></div>
+      <div class="p"><h3>Agency</h3><div class="who">Run stories for all your clients</div>
+        <div class="amt" data-m="₹4,999" data-y="₹4,166">₹4,999<small> /month</small></div><small style="color:var(--muted)" data-billnote>billed monthly</small>
+        <ul><li>Everything in Growth</li><li>10 client workspaces</li><li>White-label &amp; custom domains</li><li>Client portals &amp; reports</li><li>Requests: 5,000/month</li><li>10 seats</li></ul>
+        <a href="https://app.clienttales.com/signup?plan=agency" class="btn btn-line">Choose Agency</a></div>
+    </div>
+    <p class="gst">INR prices exclude 18% GST. USD prices are for customers outside India.</p>
+  </div>
+</section>
+
+<section class="section" id="lifetime" style="padding-top:10px">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <span class="kicker" style="color:#C4B5FD">Founders' lifetime deal · limited</span>
+        <h2>Pay once. <em>Use it for life.</em></h2>
+        <p>For our first 250 customers only. Lifetime Starter at ₹14,999 or Lifetime Growth at ₹29,999, one-time. When the spots are gone, the deal closes for good.</p>
+        <p style="font-size:13.5px;margin-top:10px;color:#B9B1DD">Includes the plan's features and usage limits at the time of purchase. Future premium add-ons are not included.</p>
+      </div>
+      <div style="text-align:right"><a href="https://app.clienttales.com/signup?plan=lifetime" class="btn">Claim a lifetime spot →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Compare plans</span><h2>Compare plans <em>side by side</em></h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Feature</th><th>Free</th><th>Starter</th><th class="us">Growth</th><th>Agency</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="5">Collect</td></tr>
+          <tr><td>Text stories</td><td>10</td><td>Unlimited</td><td class="us">Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Video stories</td><td class="n">—</td><td>10</td><td class="us">Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Voice notes</td><td class="n">—</td><td class="n">—</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>WhatsApp, email &amp; QR requests</td><td>Link &amp; QR</td><td>100 / month</td><td class="us">1,000 / month</td><td>5,000 / month</td></tr>
+          <tr><td>NPS surveys</td><td>1</td><td>1</td><td class="us">Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Import from Google, LinkedIn, X</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr class="group"><td colspan="5">Share</td></tr>
+          <tr><td>Widgets</td><td>1</td><td>3</td><td class="us">Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Hosted Wall of Love</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Remove ClientTales branding</td><td class="n">—</td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Image cards</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Case studies (AI story builder)</td><td>1</td><td>1</td><td class="us">Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Custom domain</td><td class="n">—</td><td class="n">—</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr class="group"><td colspan="5">Grow &amp; manage</td></tr>
+          <tr><td>Analytics &amp; conversion tracking</td><td class="n">—</td><td>Basic</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>API, MCP &amp; browser extension</td><td>Extension</td><td>Extension</td><td class="us"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Team seats</td><td>1</td><td>1</td><td class="us">3</td><td>10</td></tr>
+          <tr><td>Client workspaces</td><td>1</td><td>1</td><td class="us">1</td><td>10</td></tr>
+          <tr><td>White-label, client portals &amp; reports</td><td class="n">—</td><td class="n">—</td><td class="us" ><span class="n">—</span></td><td><span class="y">✓</span></td></tr>
+          <tr><td>Support</td><td>Email</td><td>Email</td><td class="us">Email &amp; WhatsApp</td><td>Priority WhatsApp</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap faq-grid">
+    <div><span class="kicker">Billing FAQ</span><h2 style="margin:14px 0 16px">Money questions</h2><p class="sub">Anything else? <a href="/contact/" style="color:var(--purple);font-weight:700">Contact us</a> and we'll reply within a working day.</p></div>
+    <div>
+      <details open><summary>Is the free plan really free forever?</summary><p>Yes. No card needed, no time limit. Upgrade only when you need more stories, video or widgets.</p></details>
+      <details><summary>Which payment methods do you accept?</summary><p>In India: UPI, debit and credit cards, and net banking, billed in INR with a GST invoice. Outside India: cards, billed in USD.</p></details>
+      <details><summary>Can I change or cancel my plan?</summary><p>Yes. Upgrade, downgrade or cancel any time from your settings. If you cancel, you keep access until the end of your billing period.</p></details>
+      <details><summary>What happens to my stories if I downgrade?</summary><p>Nothing is deleted. If you're over the new plan's limits, extra widgets are paused until you upgrade again or reduce them.</p></details>
+      <details><summary>Do you offer refunds?</summary><p>Yes. If ClientTales isn't right for you, ask within 14 days of your first payment for a full refund. See our refund policy for details.</p></details>
+      <details><summary>Do you have discounts for non-profits or students?</summary><p>Yes. Contact us with details and we'll set you up with a discount.</p></details>
+    </div>
+  </div>
+</section>
+</Layout>

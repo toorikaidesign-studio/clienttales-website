@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [];
+const breadcrumbs = [{"name": "Use cases", "path": "/use-cases/"}];
+---
+<Layout
+  title="Testimonial & Review Software by Industry | ClientTales"
+  description="ClientTales helps agencies, consultants, coaches, B2B and IT services, clinics, real estate, education and SaaS teams collect and share client stories."
+  active="usecases"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={false}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Testimonial software by industry</span>
+    <h1>If clients choose you on trust, <em>this is for you</em></h1>
+    <p class="sub">ClientTales is testimonial and review software for any business where a prospect asks "Can I trust them?" before buying. Here's how different teams use ClientTales.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="cat-tabs" data-target=".uc">
+      <button class="on" data-f="all">All</button>
+      <button data-f="services">Services</button>
+      <button data-f="local">Local business</button>
+      <button data-f="digital">Digital &amp; education</button>
+    </div>
+    <div class="grid3">
+      <a href="/agencies/" class="c lav uc" data-f="services"><span class="em">🏢</span><h3>Agencies</h3><p>Win pitches with case studies, and run white-label testimonials for every client.</p><span class="more">See agencies page →</span></a>
+      <div class="c uc" data-f="services" id="consultants"><span class="em">🧭</span><h3>Consultants</h3><p>Your best praise lives in private chats. Turn it into stories on your website and LinkedIn.</p></div>
+      <div class="c peach uc" data-f="services"><span class="em">🌱</span><h3>Coaches</h3><p>Voice notes capture real transformations. Show before-and-after journeys new clients relate to.</p></div>
+      <div class="c uc" data-f="services" id="b2b"><span class="em">💼</span><h3>B2B &amp; IT services</h3><p>Give sales a library of verified case studies by industry for long, careful buying decisions.</p></div>
+      <div class="c mint uc" data-f="services"><span class="em">🧾</span><h3>CAs, lawyers &amp; advisors</h3><p>Collect discreet, approved testimonials, with names shown only when clients agree.</p></div>
+      <div class="c uc" data-f="services"><span class="em">🎨</span><h3>Freelancers</h3><p>A Wall of Love link in your proposal does more than any portfolio description.</p></div>
+      <div class="c sky uc" data-f="local" id="local"><span class="em">🏥</span><h3>Clinics &amp; wellness</h3><p>A QR code at reception and a WhatsApp message after each visit bring in steady 5-star reviews.</p></div>
+      <div class="c uc" data-f="local"><span class="em">🏠</span><h3>Real estate</h3><p>Happy buyers sharing their journey on video builds trust for the next family.</p></div>
+      <div class="c peach uc" data-f="local"><span class="em">🍽️</span><h3>Restaurants &amp; retail</h3><p>Collect ratings at the table or counter and show them on your website and Google.</p></div>
+      <div class="c uc" data-f="digital"><span class="em">🎓</span><h3>Courses &amp; education</h3><p>Student success stories on your sales page answer "will this work for me?"</p></div>
+      <div class="c lav uc" data-f="digital"><span class="em">🚀</span><h3>SaaS</h3><p>Collect in-app, show a rating badge on pricing, and track which stories convert.</p></div>
+      <div class="c uc" data-f="digital"><span class="em">🎤</span><h3>Events &amp; communities</h3><p>Capture attendee video right after the event, while the excitement is fresh.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Common thread</span><h2>Why businesses struggle to <em>collect testimonials</em></h2></div>
+    <div class="grid3">
+      <div class="c"><h3>"Clients say yes, then never send it"</h3><p>A 2-minute guided link on WhatsApp gets far more replies than "could you write us a few lines?"</p></div>
+      <div class="c"><h3>"Our testimonials are vague"</h3><p>Guided before-change-result questions pull out the specifics that convince.</p></div>
+      <div class="c"><h3>"It's all scattered"</h3><p>One inbox for WhatsApp, email, Google and LinkedIn praise, tagged and searchable.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Don't see your industry? <em>It probably works.</em></h2><p>If your clients can send a WhatsApp message, they can share a story.</p></div>
+      <div style="text-align:right"><a href="https://app.clienttales.com/signup" class="btn">Try it free →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

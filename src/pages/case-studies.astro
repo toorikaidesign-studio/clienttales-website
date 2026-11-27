@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+const faqs = [];
+const breadcrumbs = [{"name": "Features", "path": "/features/"}, {"name": "Case study generator", "path": "/case-studies/"}];
+---
+<Layout
+  title="AI Case Study Generator for Agencies | ClientTales"
+  description="An AI case study generator that turns your client's typed or spoken answers into a before, change, result case study, approved by the client."
+  active="product"
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  showApp={false}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">AI case study generator</span>
+    <h1>Case studies without the <em>three-week chase</em></h1>
+    <p class="sub">Writing a case study usually means a call, a transcript, a draft, three rounds of edits and a client who goes quiet. ClientTales does it in one link: your client answers, our AI drafts, they approve.</p>
+    <div class="hero-cta"><a href="https://app.clienttales.com/signup" class="btn btn-purple">Build your first case study</a><a href="#how" class="btn btn-line">How it works ↓</a></div>
+  </div>
+</section>
+
+<section class="section" id="how" style="padding-top:10px">
+  <div class="wrap">
+    <div class="nsteps">
+      <div><h3>Send one link</h3><p>Pick a template (agency project, consulting, software rollout) and send it on WhatsApp or email.</p></div>
+      <div><h3>Client answers</h3><p>They type or speak their answers. Speaking is faster, and we transcribe it for you.</p></div>
+      <div><h3>AI drafts the story</h3><p>A headline, the challenge, what you did, the results and a pull-quote, in their own words.</p></div>
+      <div><h3>Client approves</h3><p>They review and approve the draft. Then it's ready to publish and share.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="frow">
+      <div class="ftext">
+        <span class="kicker">The output</span>
+        <h2>Client case studies that <em>read like proof</em>, not praise</h2>
+        <p class="sub">Every case study follows the structure buyers trust: where they started, what changed and what it achieved. Numbers are pulled out and shown big, because that's what prospects remember.</p>
+        <ul>
+          <li>Public case study page with your branding</li>
+          <li>One-page PDF for proposals and pitch decks</li>
+          <li>LinkedIn carousel and image cards</li>
+          <li>Tag by industry so the right story is easy to find</li>
+        </ul>
+      </div>
+      <div class="fvis">
+        <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Example case study · IT services</p>
+        <h3 style="font-size:26px;margin:8px 0 16px">How a 40-person logistics firm cut reporting time by 70%</h3>
+        <div class="rows">
+          <div><b>Before</b><span>Managers spent two days a month building reports by hand in spreadsheets.</span></div>
+          <div><b>Changed</b><span>An automated dashboard connected to their order system, rolled out in 6 weeks.</span></div>
+          <div><b>Result</b><span>Reports now take half a day, and leaders see live numbers every morning.</span></div>
+        </div>
+        <div class="metric" style="display:flex;gap:10px;margin-top:18px">
+          <div style="flex:1;background:var(--lav);border-radius:14px;padding:14px;text-align:center"><strong style="font-family:var(--serif);font-size:30px;color:var(--purple);display:block">70%</strong><span style="font-size:12.5px;color:var(--muted)">less reporting time</span></div>
+          <div style="flex:1;background:var(--lav);border-radius:14px;padding:14px;text-align:center"><strong style="font-family:var(--serif);font-size:30px;color:var(--purple);display:block">6 wks</strong><span style="font-size:12.5px;color:var(--muted)">to roll out</span></div>
+        </div>
+        <div class="pull">"We stopped arguing about numbers and started acting on them."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Built on trust</span><h2>AI that <em>shapes</em>, never invents</h2><p class="sub">Fake case studies hurt everyone. ClientTales is designed to keep every story honest.</p></div>
+    <div class="grid3">
+      <div class="c mint"><span class="em">🗣️</span><h3>Their words only</h3><p>The AI reorganises and tidies what your client said. It doesn't add claims or numbers they didn't give.</p></div>
+      <div class="c lav"><span class="em">✅</span><h3>Client approval</h3><p>Nothing is published until the client approves the final version. The approval is recorded.</p></div>
+      <div class="c peach"><span class="em">↩️</span><h3>Right to withdraw</h3><p>Clients get a receipt with a link to remove their story at any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Templates</span><h2>Case study templates with a <em>proven structure</em></h2></div>
+    <div class="grid3">
+      <div class="c"><h3>Agency project</h3><p>Brief, creative approach, launch, and the business result.</p></div>
+      <div class="c"><h3>Consulting engagement</h3><p>The problem, the diagnosis, the recommendation and the outcome.</p></div>
+      <div class="c"><h3>Software rollout</h3><p>Old process, implementation, adoption and measurable impact.</p></div>
+      <div class="c"><h3>Coaching journey</h3><p>Where they started, the turning point, and where they are now.</p></div>
+      <div class="c"><h3>Healthcare &amp; wellness</h3><p>The concern, the care experience and how they feel today.</p></div>
+      <div class="c"><h3>Blank template</h3><p>Write your own questions for any kind of project.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Your best project deserves <em>more than a one-liner.</em></h2><p>Case studies are included in Growth and Agency plans. Try one free on any plan.</p></div>
+      <div style="text-align:right"><a href="https://app.clienttales.com/signup" class="btn">Build a case study →</a></div>
+    </div>
+  </div>
+</section>
+</Layout>

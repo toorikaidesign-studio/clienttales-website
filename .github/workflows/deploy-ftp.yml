@@ -1,0 +1,41 @@
+# Fallback deploy for Hostinger plans WITHOUT Node.js / GitHub auto-builds (e.g. Premium, Single).
+# Builds the site on GitHub and uploads the dist/ folder to Hostinger by FTP.
+# On a Business or Cloud plan, use Hostinger's own GitHub integration instead and leave this disabled.
+#
+# To enable: add these repository secrets (Settings → Secrets and variables → Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD  (from hPanel → Files → FTP Accounts)
+#   TINA_CLIENT_ID, TINA_TOKEN              (from app.tina.io)
+# Then uncomment the "push" trigger below.
+name: Deploy to Hostinger (FTP)
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          TINA_CLIENT_ID: ${{ secrets.TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ./public_html/

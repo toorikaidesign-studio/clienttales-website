@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categories = ['Collecting', 'Case studies', 'Growth', 'For agencies'];
+const slugOf = (c: string) => c.toLowerCase().replace(/[^a-z]+/g, '-');
+const tints = ['var(--peach)', 'var(--lav)', 'var(--mint)', 'var(--sky)'];
+const minutes = (body = '') => Math.max(2, Math.round(body.split(/\s+/).length / 220));
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// Topics planned in the content plan that aren't published yet
+const published = new Set(posts.map((p) => p.data.title.toLowerCase()));
+const planned = [
+  'The before → change → result case study formula',
+  'Where to put testimonials on your website (and where not to)',
+  'How agencies can sell testimonial management as a service',
+  'Testimonials, Google reviews and AI search: what\'s changing',
+  'Video testimonials on a phone: a 5-minute guide for clients',
+  'Testimonials and the law in India: consent, honesty and reviews',
+  'Win more pitches with an industry case study library',
+].filter((t) => !published.has(t.toLowerCase()));
+---
+<Layout
+  title="Testimonial & Case Study Guides | ClientTales Blog"
+  description="Practical guides for agencies, consultants and service businesses on collecting testimonials, writing case studies and using social proof to win clients."
+  active="resources"
+  breadcrumbs={[{ name: 'Blog', path: '/blog/' }]}
+>
+<section class="page-hero" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="kicker">ClientTales blog</span>
+    <h1>Guides to testimonials, case studies <em>and social proof</em></h1>
+    <p class="sub">Practical guides on collecting testimonials, writing case studies and turning happy clients into new business.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    {posts.length > 1 && (
+      <div class="cat-tabs" data-target=".post">
+        <button class="on" data-f="all">All</button>
+        {categories.map((c) => <button data-f={slugOf(c)}>{c}</button>)}
+      </div>
+    )}
+    <div class="grid3">
+      {posts.map((post, i) => (
+        <a href={`/blog/${post.id}/`} class="post" data-f={slugOf(post.data.category)}>
+          {post.data.cover
+            ? <img src={post.data.cover} alt="" class="cover" style="width:100%;object-fit:cover" loading="lazy" />
+            : <div class="cover" style={`background:${tints[i % tints.length]}`}>{post.data.coverSymbol}</div>}
+          <div class="body">
+            <span class="cat">{post.data.category}</span>
+            <h2 style="font-size:21px;margin:8px 0;line-height:1.25">{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <div class="meta">{fmt(post.data.pubDate)} · {post.data.readingTime ?? minutes(post.body)} min read</div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    {planned.length > 0 && (
+      <div style="margin-top:70px">
+        <h2 style="font-size:28px;text-align:center;margin-bottom:24px">Coming soon</h2>
+        <div class="grid2" style="max-width:900px;margin:0 auto">
+          {planned.map((t) => <div class="c" style="padding:18px 22px;opacity:.75"><p style="color:var(--ink);font-weight:600">{t}</p></div>)}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Get one useful idea <em>every two weeks</em></h2><p>Short, practical tips on testimonials and social proof. No spam, unsubscribe any time.</p></div>
+      <form id="newsletter" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+        <label for="nl-email" style="position:absolute;left:-9999px">Email address</label>
+        <input id="nl-email" type="email" required placeholder="you@company.com" style="font:inherit;padding:14px 18px;border-radius:999px;border:0;min-width:220px">
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+<script is:inline>
+  // TODO: connect to your email tool (e.g. Resend audience or Brevo). Front-end confirmation only for now.
+  document.getElementById('newsletter')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.innerHTML = '<p style="color:#fff;font-weight:700">Thanks! You are on the list.</p>';
+  });
+</script>
+</Layout>

@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Crumb { name: string; path: string }
+interface Faq { q: string; a: string }
+interface Props {
+  title: string;
+  description: string;
+  active?: 'product' | 'usecases' | 'pricing' | 'resources' | '';
+  breadcrumbs?: Crumb[];   // excluding Home
+  faqs?: Faq[];
+  showApp?: boolean;       // SoftwareApplication schema with prices
+  article?: { headline: string; datePublished: string; dateModified?: string; author: string; image?: string };
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, active = '', breadcrumbs = [], faqs = [], showApp = false, article, ogImage = '/assets/og-image.png', noindex = false } = Astro.props;
+const site = Astro.site!.toString().replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const image = new URL(ogImage, Astro.site).toString();
+
+const graph: any[] = [
+  { '@type': 'Organization', '@id': `${site}/#org`, name: 'ClientTales', url: `${site}/`, logo: `${site}/assets/logo.png`, email: 'hello@clienttales.com', areaServed: 'IN' },
+  { '@type': 'WebSite', '@id': `${site}/#website`, name: 'ClientTales', url: `${site}/`, publisher: { '@id': `${site}/#org` } },
+];
+if (showApp) {
+  graph.push({
+    '@type': 'SoftwareApplication', name: 'ClientTales', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: `${site}/`,
+    description: 'Testimonial software for agencies and service businesses: collect testimonials on WhatsApp, build case studies and embed widgets.',
+    offers: [['Free', '0'], ['Starter', '799'], ['Growth', '1999'], ['Agency', '4999']].map(([name, price]) => ({ '@type': 'Offer', name, price, priceCurrency: 'INR' })),
+  });
+}
+if (breadcrumbs.length) {
+  const items = [{ name: 'Home', path: '/' }, ...breadcrumbs];
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: items.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, Astro.site).toString() })) });
+}
+if (faqs.length) {
+  graph.push({ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+}
+if (article) {
+  graph.push({
+    '@type': 'BlogPosting', headline: article.headline, description, datePublished: article.datePublished, dateModified: article.dateModified || article.datePublished,
+    author: { '@type': 'Person', name: article.author }, publisher: { '@id': `${site}/#org` }, mainEntityOfPage: canonical, image: article.image ? new URL(article.image, Astro.site).toString() : image,
+  });
+}
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}>
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content={article ? 'article' : 'website'}>
+  <meta property="og:site_name" content="ClientTales">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={image}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={image}>
+  <meta name="theme-color" content="#6D28D9">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json" set:html={schema} />
+</head>
+<body>
+  <Header active={active} />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <script is:inline src="/assets/site.js" defer></script>
+</body>
+</html>
