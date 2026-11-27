@@ -49,11 +49,12 @@ const { active = '' } = Astro.props;
           <a href="/contact/"><i>✉️</i><span><b>Contact</b><small>Talk to a real person</small></span></a>
         </div>
       </div>
+      <a href="https://app.clienttales.com/login" class="mobile-only">Log in</a>
     </nav>
     <div class="nav-r">
       <a class="login" href="https://app.clienttales.com/login">Log in</a>
       <a class="btn btn-dark" href="https://app.clienttales.com/signup" style="padding:11px 20px">Start free</a>
-      <button class="burger" aria-label="Menu">☰</button>
+      <button class="burger" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>

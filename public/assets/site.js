@@ -1,5 +1,20 @@
-// Mobile menu
-document.querySelectorAll('.burger').forEach(b => b.addEventListener('click', () => document.getElementById('links').classList.toggle('open')));
+// Mobile menu: burger opens the panel; on phones the first tap on a section opens its sub-menu
+const links = document.getElementById('links');
+document.querySelectorAll('.burger').forEach(b => b.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  b.textContent = open ? '✕' : '☰';
+}));
+document.querySelectorAll('.dd > a').forEach(a => a.addEventListener('click', (e) => {
+  if (window.innerWidth > 760 || !links.classList.contains('open')) return;
+  const dd = a.parentElement;
+  if (!dd.classList.contains('open')) {
+    e.preventDefault();
+    document.querySelectorAll('.dd.open').forEach(x => x !== dd && x.classList.remove('open'));
+    dd.classList.add('open');
+  }
+}));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && links?.classList.contains('open')) document.querySelector('.burger')?.click(); });
 
 // Story builder demo (home page)
 const buildBtn = document.getElementById('buildBtn'), result = document.getElementById('result');
