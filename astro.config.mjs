@@ -8,7 +8,6 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !/\/(admin|privacy|terms|refunds)\//.test(page),
-      xslURL: '/sitemap.xsl',     // readable in a browser
       lastmod: new Date(),        // date of each build
       changefreq: 'weekly',
     }),
